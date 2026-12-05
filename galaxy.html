@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Galaxy — Jonathan Choi</title>
+<meta name="description" content="The Galaxy: Jonathan Choi’s other interests, from hockey and hiking to baking and designing gifts.">
+<link rel="preload" href="fonts/PPNeueMontreal-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PPNeueMontreal-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* before anything is drawn: apply the saved light/dark choice, and hold back transitions for the first frame
+   so nothing (header, nav, colours) animates while a page loads */
+try{var m=localStorage.getItem("jc-mode");if(m==="dark"||m==="light")document.documentElement.dataset.mode=m}catch(e){}
+document.documentElement.classList.add("no-anim");addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("no-anim")})})});</script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="galaxy">
+<header>
+  <div class="hrow sm">
+    <a class="home" href="index.html">Jonathan Choi</a>
+    <div class="hright">
+      <nav id="mainnav">
+        <a href="index.html#works" data-s="works">Works</a>
+        <a href="index.html#about" data-s="about">About Me</a>
+        <a href="galaxy.html" id="galaxyLink" aria-current="page">The Galaxy</a>
+      </nav>
+      <div class="clock">
+        <button class="mode" id="mode" aria-pressed="false" aria-label="Switch to dark mode"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" style="fill:var(--ic1)"/><path id="morph" d="M13 2.6A4.2 4.2 0 1 1 12.99 2.6Z" fill="#7041f9"/></svg></button>
+        <span><span id="time"></span><span class="zone"> (YVR)</span></span><script>/* show the real Vancouver time before the page first paints (main script keeps it updated) */try{document.getElementById("time").textContent=new Intl.DateTimeFormat("en-CA",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Vancouver"}).format(new Date())}catch(e){}</script>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="galaxy" class="case galaxy">
+  <section class="ghero">
+    <div class="ghead"><h1 class="gtitle">From my other interests not too far away....</h1><button class="cta greset" id="greset" type="button">Reset the Galaxy</button></div>
+    <div class="gal" id="gal"><div class="stw" data-title="All things hockey (playing and watching)" data-desc="Despite what this looks like, I don&#x27;t score here 😅" data-alt="Ice hockey game: players crowd the net as a shot comes in" style="left:1.894%;top:1.548%;width:27.543%;--z:0.6;--dd:0.0s"><div class="st" style="aspect-ratio:1.5005"><img src="img/gal-hockey.jpg" alt="Ice hockey game: players crowd the net as a shot comes in" draggable="false" loading="lazy"></div></div><div class="stw stack" data-title="Cooking + Baking" data-desc="Trying out new experiments has been a fun time so thanks to those who have experienced / tested the good AND bad of what I&#x27;ve created.&#10;&#10;(These are the better results; you don&#x27;t want to see the bad ones 🤡)" data-alt="A stack of two homemade cakes: a Father’s Day mango cake and a birthday cake topped with strawberries, kiwi and blueberries" style="left:35.281%;top:18.214%;width:12.987%;--z:1.0;--dd:1.3s"><div class="st stk" style="aspect-ratio:0.7497"><div class="sc" style="--i:0"><img src="img/gal-mango-cake.jpg" alt="A Father’s Day mango cake topped with strawberries, kiwi and blueberries" draggable="false" loading="lazy"></div><div class="sc" style="--i:1"><img src="img/gal-birthday-cake.jpg" alt="A birthday cake with whipped cream, strawberries, golden kiwi and blueberries, piped with a Chinese birthday greeting in chocolate" draggable="false" loading="lazy"></div></div></div><div class="stw" data-title="League of Legends + Esports" data-desc="From playing with friends to attending stadium filled tournaments, this game has provided many exciting moments." data-alt="An MSI 2025 sign held up in front of the esports stage at the arena" style="left:69.4%;top:2.321%;width:12.987%;--z:1.0;--dd:2.6s"><div class="st" style="aspect-ratio:0.7497"><img src="img/gal-msi-2025.jpg" alt="An MSI 2025 sign held up in front of the esports stage at the arena" draggable="false" loading="lazy"></div></div><div class="stw" data-title="Hiking + Backpacking" data-desc="There&#x27;s never a dull moment exploring the outdoors with friends and my partner 🤩" data-alt="Two Nalgene bottles raised in a toast in front of Half Dome in Yosemite" style="left:6.115%;top:44.881%;width:26.028%;--z:0.9;--dd:3.9s"><div class="st" style="aspect-ratio:1.3333"><img src="img/gal-yosemite.jpg" alt="Two Nalgene bottles raised in a toast in front of Half Dome in Yosemite" draggable="false" loading="lazy"></div></div><div class="stw" data-title="Star Wars" data-desc="There&#x27;s always so much magic with this franchise (even with models) and it&#x27;s always stuck with me." data-alt="Two Star Wars clone trooper helmet models on a wooden desk" style="left:42.045%;top:56.905%;width:12.987%;--z:0.7;--dd:5.2s"><div class="st" style="aspect-ratio:0.7497"><img src="img/gal-star-wars.jpg" alt="Two Star Wars clone trooper helmet models on a wooden desk" draggable="false" loading="lazy"></div></div><div class="stw" data-title="Fried Chicken" data-desc="The crisp and the crunch is great.... especially when there were so many to test from on my birthday (this was the meal)." data-alt="A table spread of fried chicken from Popeyes and Jollibee for a taste test" style="left:72.511%;top:41.667%;width:26.028%;--z:1.1;--dd:6.5s"><div class="st" style="aspect-ratio:1.3322"><img src="img/gal-fried-chicken.jpg" alt="A table spread of fried chicken from Popeyes and Jollibee for a taste test" draggable="false" loading="lazy"></div></div><div class="stw stack" data-order="3,1,2,0" data-title="Designing Gifts" data-desc="Making physical prints and graphics, editing videos and even creating illustrations for shirts has been a fun creative side exploration." data-alt="A stack of four T-shirt designs in white and light pink, featuring an avocado hiker on a mountain" style="left:54.6%;top:7%;width:11%;--z:0.8;--dd:7.8s"><div class="st stk" style="aspect-ratio:1"><div class="sc" style="--i:0"><img src="img/gal-shirt-1.jpg" alt="White T-shirt, back: an avocado hiker with binoculars on a snowy peak at sunset, in a framed print" draggable="false" loading="lazy"></div><div class="sc" style="--i:1"><img src="img/gal-shirt-2.jpg" alt="White T-shirt, front: small “Gaby &amp; Brian, October 24, 2026” text on the chest" draggable="false" loading="lazy"></div><div class="sc" style="--i:2"><img src="img/gal-shirt-3.jpg" alt="Light pink T-shirt, back: a cheering avocado hiker on a mountain summit at sunset, in a framed print" draggable="false" loading="lazy"></div><div class="sc" style="--i:3"><img src="img/gal-shirt-4.jpg" alt="Light pink T-shirt, front: small “Gaby &amp; Brian, October 24, 2026” text on the chest" draggable="false" loading="lazy"></div></div></div></div>
+  </section>
+</main>
+
+<footer class="sm">
+  <span class="home">Reach out <span aria-hidden="true">→</span></span>
+  <div class="links">
+    <a href="mailto:jonathanhychoi@gmail.com" id="mailLink" title="jonathanhychoi@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jonathan-choi17/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="docs/Jonathan_Choi_Resume_Winter_2026.pdf" id="resumeLink" target="_blank" rel="noopener">Resume</a>
+  </div>
+  <p class="upd">Designed by hand, created with magic (Winter 2026)</p>
+</footer>
+
+<div id="cs">
+  <div class="scrim" id="scrim"></div>
+  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" aria-hidden="true">
+    <div class="pbar sm"><span id="pkicker">Case study</span><button id="close">Close ✕</button></div>
+    <div class="pbody">
+      <p class="pnum" id="pnum"></p>
+      <h2 class="ptitle" id="ptitle"></h2>
+      <p class="label" id="ptags" style="color:var(--muted)"></p>
+      <div class="pcover" aria-hidden="true"></div>
+      <p class="pnote" id="pnote"></p>
+    </div>
+    <div class="pnav sm"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="gbox" id="gbox" role="dialog" aria-modal="true" aria-labelledby="gtitle" hidden></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Expanded image" hidden></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

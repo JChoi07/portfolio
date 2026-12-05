@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LCS Fan Experience — Jonathan Choi</title>
+<meta name="description" content="League Championship Series Fan Experience: an experience, UX + UI and interaction design case study by Jonathan Choi.">
+<link rel="preload" href="fonts/PPNeueMontreal-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PPNeueMontreal-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* before anything is drawn: apply the saved light/dark choice, and hold back transitions for the first frame
+   so nothing (header, nav, colours) animates while a page loads */
+try{var m=localStorage.getItem("jc-mode");if(m==="dark"||m==="light")document.documentElement.dataset.mode=m}catch(e){}
+document.documentElement.classList.add("no-anim");addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("no-anim")})})});</script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="lcs">
+<header>
+  <div class="hrow sm">
+    <a class="home" href="index.html">Jonathan Choi</a>
+    <div class="hright">
+      <nav id="mainnav">
+        <a href="index.html#works" data-s="works">Works</a>
+        <a href="index.html#about" data-s="about">About Me</a>
+        <a href="galaxy.html" id="galaxyLink">The Galaxy</a>
+      </nav>
+      <div class="clock">
+        <button class="mode" id="mode" aria-pressed="false" aria-label="Switch to dark mode"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" style="fill:var(--ic1)"/><path id="morph" d="M13 2.6A4.2 4.2 0 1 1 12.99 2.6Z" fill="#7041f9"/></svg></button>
+        <span><span id="time"></span><span class="zone"> (YVR)</span></span><script>/* show the real Vancouver time before the page first paints (main script keeps it updated) */try{document.getElementById("time").textContent=new Intl.DateTimeFormat("en-CA",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Vancouver"}).format(new Date())}catch(e){}</script>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="lcs" class="case">
+  <section class="chero">
+    <div class="chead">
+      <h1 class="ttl"><span class="num">01</span><span class="tx"><span>League Championship Series Fan Experience</span><span class="tags">Experience Design, UX + UI Design, Interaction Design</span></span></h1>
+    </div>
+    <div>
+      <img class="cimg" src="img/lcs.jpg" alt="LCS x LoL Esports cover: the League Championship Series logo beside a laptop showing the redesigned watch page">
+      <div class="desc">
+        <div>
+          <p class="meta">Role: UX + UI Design, Interaction Design, Prototyper, Video Production<br>Team: <span class="k">Dennis Limbo,</span> Claret Egwim, <span class="k">Karishma Sen</span><br>Duration: 9 Weeks, Spring 2023<br>Tools: Figma, Adobe Premiere, Adobe After Effects</p>
+          <a class="cta" href="#revamped" data-to="revamped">View Project</a>
+        </div>
+        <div>
+          <p class="p">The League Championship Series (LCS) is a North American esports league centered around the competitive video game League of Legends created by Riot Games. Amidst the LCS’s staggering development however —being the third most watched sports league in North America only behind the NBA and NFL—, it has seen a steady decline in viewership in recent years.</p>
+          <p class="p">This proposed intervention for the LCS therefore strives to provide an elevated watching experience—that connects fans to the game and players— to encourage interaction as a means to increase viewership and engagement.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sbreak first"><div class="lab"><h2 class="label">Problem space and research</h2></div></div>
+  <div class="blk">
+    <div class="row"><figure style="margin:0"><video class="cvid" controls playsinline preload="metadata" poster="media/lcs-problem-space-poster.jpg" aria-label="LCS Problem Space: A Quick Outline video"><source src="media/lcs-problem-space.mp4" type="video/mp4"></video><p class="cap">LCS Problem Space: A Quick Outline</p></figure><div><p class="p">Serving as Riot Games first league in 2013, the LCS had established itself as a premier and storied competitive space that had grown the eSports scene garnering many fans.</p><p class="p" style="margin-top:0">In recent years however, fan sentiment has shifted with many expressing their discontent with the league’s “boring product” with viewership staggering as a result: From 2017 to 2022 the average viewership dropped from 150,254 viewers in 2017 to 123,144 in 2022 (Esports Charts). The President of E-Sports at Riot Games acknowledged this viewership drop indicating it was a goal to address this decline.</p></div></div>
+    <figure class="quote" style="margin:0"><blockquote><span class="q">“</span>Riot has invested over 250 million dollars in the LCS, we wouldn’t just walk away from that investment... [it’s] the number 2 league from a revenue perspective.... the unfortunate part is that it’s number 4 or number 5 in viewership.... we have some work to do to make the LCS better<span class="q">”</span></blockquote><figcaption class="cap">John Needham, President of Riot Esports (2023)</figcaption></figure>
+    <div class="row"><figure style="margin:0"><img class="cimg nat" src="img/lcs-user-survey.jpg" alt="Bar chart: why fans stop watching the LCS. Top responses on a 1–5 agree scale: not enough interesting storyline 3.86, not enough likeable or interesting players 3.62, teams and brands don’t hold my interest 3.48, no entertaining content outside gameplay 3.29, lacks homegrown talent 3.13, favourite players retired 3.07. Survey of 2,739 respondents by Travis Gafford, July 2021." loading="lazy"><p class="cap">(Survey) Why do fans stop watching the LCS?</p></figure><p class="p">Through secondary research, it became evident that this drop in viewership can be attributed to a lack of interest in the current teams within the LCS through a survey conducted by eSports journalist Travis Gafford (2021). These findings highlight that similarly to traditional sports, narratives and attachment to teams and players play a crucial role in sustaining fan engagement with the sport.</p></div>
+  </div>
+
+  <div class="sbreak"><div class="lab"><h2 class="label">Framing the approach</h2></div></div>
+  <div class="blk">
+    <div class="row"><figure style="margin:0"><img class="cimg nat" src="img/lcs-fandom-support.jpg" alt="Definitions: fandom is an emotional connection linking identity with LCS teams and players; support is interacting with the LCS’s touchpoints and community. Goal: facilitate fandom through support by giving fans ways to collect and share moments and artifacts." loading="lazy"><p class="cap">Defining the Measurements of the Intervention</p></figure><p class="p">Jumping off these insights, further research was conducted within the space of fandoms in order to better understand how individuals interact within the space directly in the LCS and other entities. A big challenge within the team came in breaking down what was meant by “fandom” and how it could be measured as without this clarified, we knew whatever we created wouldn’t have any staying power. Through looking at parallel spaces (i.e sports, eSports, music, KPop, etc), definitions were established for the questions of “What is fandom/why do people join fandoms”, “How do people interact with fandoms” (i.e support the space) and “How can we facilitate the growth of fandoms”.</p></div>
+    <div class="row"><figure style="margin:0"><img class="cimg nat" src="img/lcs-user-journey.jpg" alt="Viewer journey map from being notified of a match, through watching on Twitch, YouTube or LoL Esports, to post-game highlights and discussion on YouTube, Reddit and Twitter. Intervention opportunity: engage fans in community discourse during and after the game on the LoL Esports platform." loading="lazy"><p class="cap">Intervening in an LCS Viewer’s Journey</p></figure><p class="p">Follow-up primary research via an initial Sprint with 5 current and former LCS viewers revealed consistent findings as the importance of narratives, connecting others over moments and —something not originally revealed— self-improvement were highlighted; without these elements, disengagement is developed. This all served to inform our framing of “How might we encourage disengaged fans to interact with LCS gameplay and support key teams and players throughout the watching experience?”</p></div>
+  </div>
+
+  <div class="sbreak" id="revamped"><div class="lab"><h2 class="label">Introducing a Revamped LoL Esports</h2></div></div>
+  <div class="blk">
+    <div class="full"><figure style="margin:0"><video class="cvid" controls playsinline preload="metadata" poster="media/lcs-solution-poster.jpg" aria-label="The New LoL Esports User Scenario Walkthrough video"><source src="media/lcs-solution.mp4" type="video/mp4"></video><p class="cap">The New LoL Esports User Scenario Walkthrough</p></figure><p class="p after">Connecting users with Riot’s premier watching platform, this intervention lies within the existing LoL Esports website. Through this newly imagined space, opportunities are created for LCS viewers to join in on community discourse as well as gain insights on players and teams around the league as a means to create a more immersive and holistic fandom experience. Within our intervention, I helped create the UI and interactions for the watching area as well as motion graphics and additional editing and scripting for the user scenario video.</p></div>
+    <div class="cards">
+      <div class="card"><video class="cvid loopvid hovctl" muted loop playsinline preload="metadata" poster="media/lcs-pro-view-poster.jpg" aria-label="Learning from Pro View demo video"><source src="media/lcs-pro-view.mp4" type="video/mp4"></video><button class="dd" aria-expanded="false" aria-controls="cb1"><span>Learning from Pro View</span><span class="xb" aria-hidden="true"></span></button><div class="fold" id="cb1"><div><div class="cbody"><p>Allows viewers to customize their watch experience by choosing a player view, giving them the ability to focus on specific aspects of the game that interest them.</p><p class="ki">Key Insight:</p><p>4/5 Interviewees stated that improving their own gameplay was a motivator for watching LCS</p></div></div></div></div>
+      <div class="card"><video class="cvid loopvid hovctl" muted loop playsinline preload="metadata" poster="media/lcs-buzz-poster.jpg" aria-label="Buzz Board Discourse demo video"><source src="media/lcs-buzz.mp4" type="video/mp4"></video><button class="dd" aria-expanded="false" aria-controls="cb2"><span>Buzz Board Discourse</span><span class="xb" aria-hidden="true"></span></button><div class="fold" id="cb2"><div><div class="cbody"><p class="tbd">Details for this feature aren’t in the Figma file yet.</p></div></div></div></div>
+      <div class="card"><video class="cvid loopvid hovctl" muted loop playsinline preload="metadata" poster="media/lcs-predict-poster.jpg" aria-label="Predict + Reward demo video"><source src="media/lcs-predict.mp4" type="video/mp4"></video><button class="dd" aria-expanded="false" aria-controls="cb3"><span>Predict + Reward</span><span class="xb" aria-hidden="true"></span></button><div class="fold" id="cb3"><div><div class="cbody"><p class="tbd">Details for this feature aren’t in the Figma file yet.</p></div></div></div></div>
+      <div class="card"><video class="cvid loopvid hovctl" muted loop playsinline preload="metadata" poster="media/lcs-map-poster.jpg" aria-label="The Interactive Map demo video"><source src="media/lcs-map.mp4" type="video/mp4"></video><button class="dd" aria-expanded="false" aria-controls="cb4"><span>The Interactive Map</span><span class="xb" aria-hidden="true"></span></button><div class="fold" id="cb4"><div><div class="cbody"><p class="tbd">Details for this feature aren’t in the Figma file yet.</p></div></div></div></div>
+      <div class="card"><video class="cvid loopvid hovctl" muted loop playsinline preload="metadata" poster="media/lcs-player-highlights-poster.jpg" aria-label="Player Highlights + BTS Tab demo video"><source src="media/lcs-player-highlights.mp4" type="video/mp4"></video><button class="dd" aria-expanded="false" aria-controls="cb5"><span>Player Highlights + BTS Tab</span><span class="xb" aria-hidden="true"></span></button><div class="fold" id="cb5"><div><div class="cbody"><p>Provides users with an opportunity to learn more about their favourite players and teams on a personal level, creating a deeper connection and attachment to them beyond just their performance in the game.</p></div></div></div></div>
+    </div>
+  </div>
+
+  <div class="sbreak"><div class="lab"><h2 class="label">Extending into the physical space</h2></div></div>
+  <div class="blk">
+    <div><div class="two"><figure style="margin:0"><img class="cimg nat" src="img/lcs-predictions-phone.jpg" alt="A hand holding a phone showing an LCS prediction poll asking which player will draw first blood" loading="lazy"><p class="cap">Mobile Application of Predictions</p></figure><figure style="margin:0"><img class="cimg nat" src="img/lcs-predictions-arena.jpg" alt="An LCS arena with the overhead screen showing live prediction results for 100 Thieves vs. Cloud 9" loading="lazy"><p class="cap">Live Match Predictions</p></figure></div><p class="p after">As an exploration of scalability and flexibility, physical assets were created for the predictions feature. These assets aimed to act as a bridge between the online and in-person watching experience of the LCS.</p></div>
+  </div>
+
+  <div class="sbreak"><div class="lab"><h2 class="label">The Key Values</h2></div></div>
+  <div class="blk">
+    <div class="full"><p class="p">With this new revamped watch experience, this intervention provides the following values for (disengaged) LCS fans and Riot Games.</p><div class="outcomes" role="group" aria-label="Intervention Outcomes"><div class="oc"><h3>For Disengaged Fans</h3><ul><li>Creates opportunities for fans to engage with and become part of the LCS fandom</li><li>Engages fans with player and team narratives, creating a more valuable entertainment experience</li><li>Provides fans with ways to learn about the game that can translate into their own personal play</li></ul></div><div class="oc"><h3>For Riot Games</h3><ul><li>By addressing the needs of the disengaged fan, Riot and LCS will be able to retain their viewership</li><li>A watching experience model that the company can translate to their other Esports offerings</li></ul></div></div></div>
+  </div>
+
+  <div class="sbreak"><div class="lab"><h2 class="label">The Process</h2><button class="dd" aria-expanded="true" aria-controls="procFold" aria-label="Collapse The Process"><span class="xb" aria-hidden="true"></span></button></div></div>
+  <div class="fold open" id="procFold"><div>
+    <div class="blk">
+      <div><div class="two"><figure style="margin:0"><video class="cvid wide loopvid" muted loop playsinline preload="metadata" poster="media/lcs-predictions-animation-poster.jpg" aria-label="Predictions result animation: a red “Prediction Result” banner sweeps across the screen"><source src="media/lcs-predictions-animation.mp4" type="video/mp4"></video><p class="cap">Predictions Result Animation</p></figure><figure style="margin:0"><video class="cvid wide loopvid" muted loop playsinline preload="metadata" poster="media/lcs-proview-animation-poster.jpg" aria-label="Pro View toggle microanimation: switching teams swaps the row of player cams"><source src="media/lcs-proview-animation.mp4" type="video/mp4"></video><p class="cap">Pro View Toggle Microanimation</p></figure></div><p class="p after">Utilizing the existing LCS and LoL Esports brand, a big consideration I had was in seeing how we could showcase the breakthrough energy of the league. Elements of the interface are thus infused with expressive typography and dynamic (bouncy) microanimations, to create a lively watch experience that matches the tone of what Riot has created.</p></div>
+      <div style="padding-top:16px"><div class="two"><figure style="margin:0"><div class="fitbox"><img src="img/lcs-figma-iteration-1.jpg" alt="Figma excerpt of a Cloud9 team page with the schedule, standings and player cards. Note: a team page was considered but dropped as out of scope; in its initial state it didn’t fully add to the fan watching experience." loading="lazy"></div><p class="cap">Reconsidering the Team Page</p></figure><figure style="margin:0"><div class="fitbox"><img src="img/lcs-figma-iteration-2.jpg" alt="Two Figma excerpts of the watch experience. Notes: the prediction layout was adjusted to show info on user choices such as percentages, and Pro View moved from the side panel into the main video player for a more seamless connection and so the feature isn’t hidden." loading="lazy"></div><p class="cap">Refining Predictions and Pro View</p></figure></div><p class="p after">Due to the extended length of the project, our team was fortunate enough to be able to work through several iterations through two rounds of user testing. From these sessions, the scope and layout of the final solution underwent various adjustments; these are a few key ones.</p></div>
+    </div>
+  </div></div>
+
+  <div class="sbreak"><div class="lab"><h2 class="label">My final thoughts</h2></div></div>
+  <div class="blk">
+    <p class="p">There is a lot to say with this entire journey... trust me there is. I’ll try to keep it short though. Coming into this directed studies, I didn’t think I’d have a chance to dive into this client which had previously just been a passion project pipe dream; getting people onboard even was not easy. Having a chance to apply what I had learned from previous experience design projects into this however, was everything I could have asked for. Being able to work on a project at this length was not only fun but further showed me the value that comes in the details. The end was successful, but it only was possible from from the extensive background research, deep dive into Riot + the LCS as a company and the multiple user testing sessions. While not every project will have this luxury of time as even this one had to drop things due to constraints, I know that —incoming cheese alert— as long as there is an idea to start.... with the right framing and approach, anything is possible. As a final send-off, thanks again to the entire team + everyone that helped along the way and for putting up with any eSports-related jokes I had.</p>
+  </div>
+
+  <section class="works" id="moreWorks">
+    <h2 class="label">Works</h2>
+    <div class="wlist" id="list2"></div>
+    <div class="pv" id="pv2" aria-hidden="true"></div>
+  </section>
+</main>
+
+<footer class="sm">
+  <span class="home">Reach out <span aria-hidden="true">→</span></span>
+  <div class="links">
+    <a href="mailto:jonathanhychoi@gmail.com" id="mailLink" title="jonathanhychoi@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jonathan-choi17/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="docs/Jonathan_Choi_Resume_Winter_2026.pdf" id="resumeLink" target="_blank" rel="noopener">Resume</a>
+  </div>
+  <p class="upd">Designed by hand, created with magic (Winter 2026)</p>
+</footer>
+
+<div id="cs">
+  <div class="scrim" id="scrim"></div>
+  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" aria-hidden="true">
+    <div class="pbar sm"><span id="pkicker">Case study</span><button id="close">Close ✕</button></div>
+    <div class="pbody">
+      <p class="pnum" id="pnum"></p>
+      <h2 class="ptitle" id="ptitle"></h2>
+      <p class="label" id="ptags" style="color:var(--muted)"></p>
+      <div class="pcover" aria-hidden="true"></div>
+      <p class="pnote" id="pnote"></p>
+    </div>
+    <div class="pnav sm"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="gbox" id="gbox" role="dialog" aria-modal="true" aria-labelledby="gtitle" hidden></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Expanded image" hidden></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

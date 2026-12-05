@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYT Playlists — Jonathan Choi</title>
+<meta name="description" content="New York Times Playlists: an experience, UX and interaction design case study by Jonathan Choi.">
+<link rel="preload" href="fonts/PPNeueMontreal-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PPNeueMontreal-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* before anything is drawn: apply the saved light/dark choice, and hold back transitions for the first frame
+   so nothing (header, nav, colours) animates while a page loads */
+try{var m=localStorage.getItem("jc-mode");if(m==="dark"||m==="light")document.documentElement.dataset.mode=m}catch(e){}
+document.documentElement.classList.add("no-anim");addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("no-anim")})})});</script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="nyt">
+<header>
+  <div class="hrow sm">
+    <a class="home" href="index.html">Jonathan Choi</a>
+    <div class="hright">
+      <nav id="mainnav">
+        <a href="index.html#works" data-s="works">Works</a>
+        <a href="index.html#about" data-s="about">About Me</a>
+        <a href="galaxy.html" id="galaxyLink">The Galaxy</a>
+      </nav>
+      <div class="clock">
+        <button class="mode" id="mode" aria-pressed="false" aria-label="Switch to dark mode"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" style="fill:var(--ic1)"/><path id="morph" d="M13 2.6A4.2 4.2 0 1 1 12.99 2.6Z" fill="#7041f9"/></svg></button>
+        <span><span id="time"></span><span class="zone"> (YVR)</span></span><script>/* show the real Vancouver time before the page first paints (main script keeps it updated) */try{document.getElementById("time").textContent=new Intl.DateTimeFormat("en-CA",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Vancouver"}).format(new Date())}catch(e){}</script>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="nyt" class="case">
+  <section class="chero">
+    <div class="chead">
+      <h1 class="ttl"><span class="num">02</span><span class="tx"><span>New York Times Playlists</span><span class="tags">Experience Design, UX Design, Interaction Design</span></span></h1>
+    </div>
+    <div>
+      <img class="cimg" src="img/nyt.jpg" alt="NYT Playlists cover: two phones showing the Playlist tab and the audio player beside The New York Times wordmark">
+      <div class="desc">
+        <div>
+          <p class="meta">Role: UX + Interaction Design, Prototyper, Video Production<br>Team: <span class="k">Soraya Elchehimi,</span> Dennis Limbo, <span class="k">Joanna Lee,</span> Karishma Sen<br>Duration: 7 Weeks, Fall 2022<br>Tools: Figma, Adobe Premiere, After Effects</p>
+          <a class="cta" href="#nytIntro" data-to="nytIntro">View Project</a>
+        </div>
+        <div><p class="p">The New York Times (NYT) is a long standing news company that aims to provide their readers truthful and in-depth journalism. Despite their storied history and reputation, NYT accounted for nearly a quarter of news subscription cancellations in a study reported by the Nieman Labs.</p><p class="p">NYT Playlists serves to be a bridge for the occasional reader by providing a means for them to consume long form articles through audio; thus allowing readers to integrate news content into their busy schedules in order to retain subscribers who don't make the time to read. <a href="#" data-to="nytIntro">Click me</a> to see the intervention.</p></div>
+      </div>
+    </div>
+  </section>
+<div class="sbreak first"><div class="lab"><h2 class="label">Problem space and research</h2></div></div>
+  <div class="blk">
+    <div class="row"><figure style="margin:0"><video class="cvid" controls playsinline preload="metadata" poster="media/nyt-problem-space-poster.jpg" aria-label="NYT Problem Space: A Quick Outline video"><source src="media/nyt-problem-space.mp4" type="video/mp4"></video><p class="cap">NYT Problem Space: A Quick Outline</p></figure><p class="p">While being known for their print based content, NYT in recent years have placed a heavy emphasis on their digital subscription growth. Through brand and business secondary research, it was surfaced that they set a goal of hitting 15 million digital subscribers by 2027.</p></div>
+    <div class="row"><figure style="margin:0"><img class="cimg nat edge" src="img/nyt-sub-growth.jpg" alt="The business problem, subscription growth: NYT subscribers rose from 4.0 million in 2018 to 9.2 million in 2022, mostly digital-only, with headlines on gaining 180,000 digital subscribers, hitting 10 million subscriptions with The Athletic, and a new goal of 15 million subscribers by 2027." loading="lazy"><p class="cap">NYT&#39;s Subscription Growth and Goals</p></figure><p class="p">Although NYT have increased their subscriber count exponentially, their growth has stagnated as they have become the most cancelled digital newspaper service. This increase was driven by their promotional offerings that had brought readers in, but past this discounted period, readers cancelled their subscriptions due to a perceived lack of time which did not match what they were willing to pay.</p></div>
+    <div class="row"><figure style="margin:0"><img class="cimg nat edge" src="img/nyt-most-cancelled.jpg" alt="The business problem, most cancelled: subscription growth fell from 13.6% in 2022 to a projected 3.9% in 2023 (Trefis), and the NYT was the second most-cancelled subscription in the Nieman Lab survey with 119 cancellations. A Forbes 2022 quote notes growth is largely a result of discounted offers." loading="lazy"><p class="cap">NYT&#39;s Rising Subscriptions Cancellations</p></figure><p class="p">Further research uncovered in Nieman Labs survey &quot;Cancel Culture: Why do People Cancel News Subscriptions?&quot; (that gathered insights from 504 respondents) also highlighted a key factor for why subscribers were leaving NYT was due to a lack of time to read the news.</p></div>
+    <figure class="quote" style="margin:0"><p class="qlab">Q: Why do People Cancel News Subscriptions?</p><blockquote><span class="q">“</span>I just don’t have the time to sit and read a newspaper anymore without a long commute on public transportation<span class="q">”</span></blockquote><figcaption class="cap">– Survey Respondent of Nieman Labs Article</figcaption></figure>
+  </div>
+<div class="sbreak"><div class="lab"><h2 class="label">Framing the approach</h2></div></div>
+  <div class="blk">
+    <div class="row"><figure style="margin:0"><img class="cimg nat edge" src="img/nyt-user-journey.jpg" alt="Occasional reader journey: browses social media and other outlets, searches for articles, chooses one, and briefly skims headlines instead of reading in full, then unsubscribes one billing cycle later. Intervention opportunity: the user feels the price isn’t worth it because they don’t regularly read the NYT." loading="lazy"><p class="cap">Intervening in an Occasional NYT Reader&#39;s Journey</p></figure><div><p class="p">Through these insights from the survey, a follow-up interviews with 7 individuals was conducted through the team&#39;s Sprint to understand the behaviours surrounding news consumption. It became evident from these two streams that a large issue came in the fact that occasional readers of the New York Times could not maximize their subscription as they lacked the time to read in-depth articles during the day.</p><p class="p">This informed our framing of &quot;How might we help an occasional reader form a routine to integrate daily news consumption into their day to day lives?&quot;</p></div></div>
+  </div>
+<div class="sbreak" id="nytIntro"><div class="lab"><h2 class="label">Introducing NYT Playlists</h2></div></div>
+  <div class="blk">
+    <div class="full"><figure style="margin:0"><video class="cvid" controls playsinline preload="metadata" poster="media/nyt-solution-poster.jpg" aria-label="NYT Playlists User Scenario Walkthrough video"><source src="media/nyt-solution.mp4" type="video/mp4"></video><p class="cap">NYT Playlists User Scenario Walkthrough</p></figure><div class="after"><p class="p">Embedded within NYT&#39;s existing app interface, playlists acts as a seamless intervention that integrates into the occasional readers lifestyle by introducing news consumption in the form of audio. By providing readers another method to consume this content, it gives freedom to listeners to create their own playlist of articles enabling them to access topics at a pace that fits their schedule.</p><p class="p">Through our intervention, I mainly was responsible for forming the interactions + animations within the final prototype as well as writing and editing the user scenario video.</p></div></div>
+    <div class="full"><figure style="margin:0"><img class="cimg nat edge" src="img/nyt-before-after.jpg" alt="The current NYT app beside our audio-based intervention, which adds a Playlist section to the bottom navigation where users can create a new playlist or listen to one they’ve made." loading="lazy"><p class="cap">NYT App: Before and After Intervention</p></figure></div>
+  </div>
+<div class="sbreak"><div class="lab"><h2 class="label">Features of Playlists</h2></div></div>
+  <div class="blk">
+    <div class="cards">
+      <div class="card"><video class="cvid tall loopvid hovctl" muted loop playsinline preload="metadata" poster="media/nyt-your-pace-poster.jpg" aria-label="Your Pace, Your Medium demo video"><source src="media/nyt-your-pace.mp4" type="video/mp4"></video><button class="dd" aria-expanded="false" aria-controls="ncb1"><span>Your Pace, Your Medium</span><span class="xb" aria-hidden="true"></span></button><div class="fold" id="ncb1"><div><div class="cbody"><p>Article playlists allow readers to integrate news content throughout their day– without having to allocate specific times to read. Listen or read with progress tracking to follow along with articles, allowing readers to pause, and pick up where they left off when needed.</p><p class="ki">Key Insight:</p><p>"If I have the time and I am multi-tasking, I’ll listen to it instead of reading the whole [article].”</p><p class="src">Sprint Interviewee (Wall Street Journal Subscriber)</p></div></div></div></div>
+      <div class="card"><video class="cvid tall loopvid hovctl" muted loop playsinline preload="metadata" poster="media/nyt-notify-poster.jpg" aria-label="Notify the Moments demo video"><source src="media/nyt-notify.mp4" type="video/mp4"></video><button class="dd" aria-expanded="false" aria-controls="ncb2"><span>Notify the Moments</span><span class="xb" aria-hidden="true"></span></button><div class="fold" id="ncb2"><div><div class="cbody"><p>Readers with busy schedules can identify moments in their day to send themselves push notifications so they can keep up with the news.</p><p class="ki">Key Insight:</p><p>5 out of 7 interviewees stated that their morning routine involved planning the day with a calendar</p><p class="src">Sprint Interviewees</p></div></div></div></div>
+      <div class="card"><video class="cvid tall loopvid hovctl" muted loop playsinline preload="metadata" poster="media/nyt-just-for-you-poster.jpg" aria-label="Just For You demo video"><source src="media/nyt-just-for-you.mp4" type="video/mp4"></video><button class="dd" aria-expanded="false" aria-controls="ncb3"><span>Just &quot;For You&quot;</span><span class="xb" aria-hidden="true"></span></button><div class="fold" id="ncb3"><div><div class="cbody"><p>Playlists will be created by a reader based off headlines that catch their interest. Self curation ensures that their limited time is spent on content that is important to them.</p><p class="ki">Key Insight:</p><p>70% of Americans only read and skim headlines when they first engage with news content</p><p class="src">Research Centre (Columbia University + the French National Institute)</p></div></div></div></div>
+    </div>
+  </div>
+<div class="sbreak"><div class="lab"><h2 class="label">The Key Values</h2></div></div>
+  <div class="blk">
+    <div class="full"><p class="p">Through this intervention with its accompanying features, Playlists provides the following values for both readers and NYT itself.</p><div class="outcomes" role="group" aria-label="Intervention Outcomes"><div class="oc"><h3>For Reader</h3><ol><li>Provide an alternative method to engage with news content</li><li>Identify and schedule time to regularly read news during moments of free time</li><li>Able to stay up to date with news as it develops throughout the day</li></ol></div><div class="oc"><h3>For New York Times</h3><ol><li>Integrate news consumption into a reader’s daily life to create an engaged audience</li><li>Helping readers maximize the value from a subscription in order to retain subscribers</li></ol></div></div></div>
+  </div>
+<div class="sbreak"><div class="lab"><h2 class="label">My final thoughts</h2></div></div>
+  <div class="blk"><div>
+    <p class="p">As a second go around in the realm of Experience Design (with Wool and the Gang being the first), there was a lot to take away and consider. Heading into this 7 week process, our team had only really begun landing with NYT after the 3rd week as time before had been spent investigating other clients that fell through as the business problems were not clear.</p>
+    <p class="p">Through a series of painful setbacks and —dare I say— pivots, myself and the rest of the team began to truly grasp the significance of business considerations with NYT and how such insights can drive a project; making something desirable is just one half of the equation as an intervention (often) starts with the tangible values around. Having gone through everything, I know even better the importance of starting from grounded + solid research and (sadly) when to move on from an idea.</p>
+    <p class="p">Last, but not least, here&#39;s one more final thanks to the entire team that went through this journey with me!</p>
+  </div></div>
+  <section class="works" id="moreWorksNyt">
+    <h2 class="label">Works</h2>
+    <div class="wlist" id="list3"></div>
+    <div class="pv" id="pv3" aria-hidden="true"></div>
+  </section>
+</main>
+
+<footer class="sm">
+  <span class="home">Reach out <span aria-hidden="true">→</span></span>
+  <div class="links">
+    <a href="mailto:jonathanhychoi@gmail.com" id="mailLink" title="jonathanhychoi@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jonathan-choi17/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="docs/Jonathan_Choi_Resume_Winter_2026.pdf" id="resumeLink" target="_blank" rel="noopener">Resume</a>
+  </div>
+  <p class="upd">Designed by hand, created with magic (Winter 2026)</p>
+</footer>
+
+<div id="cs">
+  <div class="scrim" id="scrim"></div>
+  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" aria-hidden="true">
+    <div class="pbar sm"><span id="pkicker">Case study</span><button id="close">Close ✕</button></div>
+    <div class="pbody">
+      <p class="pnum" id="pnum"></p>
+      <h2 class="ptitle" id="ptitle"></h2>
+      <p class="label" id="ptags" style="color:var(--muted)"></p>
+      <div class="pcover" aria-hidden="true"></div>
+      <p class="pnote" id="pnote"></p>
+    </div>
+    <div class="pnav sm"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="gbox" id="gbox" role="dialog" aria-modal="true" aria-labelledby="gtitle" hidden></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Expanded image" hidden></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

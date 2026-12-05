@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generational Library — Jonathan Choi</title>
+<meta name="description" content="Generational Library Microsite and Assets: a speculative, UX and interaction design case study by Jonathan Choi.">
+<link rel="preload" href="fonts/PPNeueMontreal-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PPNeueMontreal-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* before anything is drawn: apply the saved light/dark choice, and hold back transitions for the first frame
+   so nothing (header, nav, colours) animates while a page loads */
+try{var m=localStorage.getItem("jc-mode");if(m==="dark"||m==="light")document.documentElement.dataset.mode=m}catch(e){}
+document.documentElement.classList.add("no-anim");addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("no-anim")})})});</script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="gen">
+<header>
+  <div class="hrow sm">
+    <a class="home" href="index.html">Jonathan Choi</a>
+    <div class="hright">
+      <nav id="mainnav">
+        <a href="index.html#works" data-s="works">Works</a>
+        <a href="index.html#about" data-s="about">About Me</a>
+        <a href="galaxy.html" id="galaxyLink">The Galaxy</a>
+      </nav>
+      <div class="clock">
+        <button class="mode" id="mode" aria-pressed="false" aria-label="Switch to dark mode"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" style="fill:var(--ic1)"/><path id="morph" d="M13 2.6A4.2 4.2 0 1 1 12.99 2.6Z" fill="#7041f9"/></svg></button>
+        <span><span id="time"></span><span class="zone"> (YVR)</span></span><script>/* show the real Vancouver time before the page first paints (main script keeps it updated) */try{document.getElementById("time").textContent=new Intl.DateTimeFormat("en-CA",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Vancouver"}).format(new Date())}catch(e){}</script>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="gen" class="case">
+  <section class="chero">
+    <div class="chead">
+      <h1 class="ttl"><span class="num">04</span><span class="tx"><span>Generational Library Microsite and Assets</span><span class="tags">Speculative Design, UX Design, Interaction Design</span></span></h1>
+    </div>
+    <div>
+      <img class="cimg" src="img/generational.jpg" alt="The landing page of the Generational Library site: “Generational Library” in large blue type over a sepia halftone photo, with a short mission statement">
+      <div class="desc">
+        <div>
+          <p class="meta">Role: UX + Interaction Design, Content Strategy, Copywriting<br>Team: <span class="k">Tu Bui,</span> <a href="https://ciarakosai.cargo.site/Homepage">Ciara Kosai</a>, <span class="k">Raphaella Robles,</span> Diana Tran<br>Duration: 7 Weeks, Spring 2022<br>Tools: Figma</p>
+          <a class="cta" href="#genIntro" data-to="genIntro">View Project</a>
+        </div>
+        <div><p class="p">The Generational Library is a proposed community/cultural organization that aims to facilitate and redefine intergenerational relationships as part of an exercise to consider a reality with new world values to encourage new kinds of understandings. In this redefined realm, the library acts as a physical space for people of all ages to &quot;check out&quot; human books, participate in activities (i.e cooking or drawing) and engage in conversations</p><p class="p">In order to help our audience better imagine what this concept could look like, a website and collection of physical assets were created to convey the different touchpoints people may have with the library. <a href="#" data-to="genIntro">Click me</a> to see the intervention.</p></div>
+      </div>
+    </div>
+  </section>
+<div class="sbreak first"><div class="lab"><h2 class="label">Concept ideation and research</h2></div></div>
+  <div class="blk">
+    <div class="row"><figure style="margin:0"><img class="cimg nat edge" src="img/gen-inspiration.jpg" alt="Three family photos of the team as children with their grandparents and older relatives, captioned “Dedicated to the inspirational family members that helped raise us.”" loading="lazy"><p class="cap">A Project Dedicated to Those Who Had Inspired Us</p></figure><div><p class="p">To begin this speculative design process, our team was first tasked with researching a contemporary issue that interested us to see how we could use design as a tool to challenge established preconceived notions. Based on our groups shared passion for intergenerational relationships, we chose to explore this realm.</p><p class="p">One aspect that stood out for us is that while (as current university students) we rarely interact with those outside our group, we had all come to cherish and value the relationships we had as children with our grandparents, aunts, uncles and other family friends of all ages in our past. With this project, we thus aimed to uncover ways and surface understandings for how these same intergenerational relationships can be emulated with those outside our family.</p></div></div>
+    <div class="row"><figure style="margin:0"><img class="cimg nat edge" src="img/gen-benefits.jpg" alt="Benefits for the young: children blossom not just in the embrace of parents but from other adults who encourage and mentor them (Urie Bronfenbrenner). Benefits for the elderly: those who spent time caring for the next generation were three times as likely to be happy (George Vaillant, Harvard Study of Adult Development)." loading="lazy"><p class="cap">The Benefits for the Youth and Elderly Alike</p></figure><div><h3 class="subh">The Importance of Intergenerational Relationships</h3><p class="p">Through our initial research, it became clear that intergenerational relationships served to create a foundation for success in early life and is a key to future happiness and well-being. The Youth and Elderly in particular were seen to be the ones that were most likely impacted due to financial, emotional, mental and physical limitations as well.</p></div></div>
+    <div class="row"><figure style="margin:0"><img class="cimg nat edge" src="img/gen-invisibles.jpg" alt="Three invisibles: 01 Existing Structures, where housing policies, ageism and hyperindividualism reinforce generational segregation; 02 Heightened Divide, where disconnect widens generational gaps; 03 Repercussions and Repetition, where loneliness harms young and old and knowledge stops being passed down." loading="lazy"><p class="cap">The Invisibles of the Issue</p></figure><div><h3 class="subh">Surfacing the Invisibles</h3><p class="p">In order to gain a better understanding for what prevents intergenerational relationships from existing, we analyzed our research to uncover what invisible social structures helped keep this issue in place. Three key factors and their consequences were surfaced that formed the problematic cycle.</p></div></div>
+    <div class="row"><figure style="margin:0"><img class="cimg nat edge" src="img/gen-leading-questions.jpg" alt="Four leading questions on yellow-green cards, about mimicking natural bonds with the elderly, engaging seniors for mutual benefit, building relationships that don’t feel contrived, and creating environments for storytelling and knowledge sharing between generations." loading="lazy"><p class="cap">Our Leading Questions</p></figure><p class="p">Taking into account these invisibles, we investigated the possible areas of intervention we could explore. To facilitate this process, we dove back into our research and developed a series of leading questions that would be used to frame our approach. After a rapid brainstorming session where we generated as many leading questions as possible, we grouped all of our queries before finalizing on our main 4.</p></div>
+    <div><h3 class="subh">Our Critique and Framing</h3><p class="p">With our invisibles, leading questions and background research in mind, we took a final step back to affirm what our exploration hoped to uncover; our &quot;if so, then what&quot;?</p><p class="p">Considering the barriers for generational relationships (due to hyperindividualism and advances in technology) despite our innate human social characteristics, we formed the framing below hoping to explore how the sharing of personal experiences and knowledge can be a facilitator for stronger communal bonds.</p></div>
+    <figure class="quote" style="margin:0"><blockquote><span class="q">“</span>In a world where mutual dependency between generations is front and centre, how might our relationships and understanding of each other change? Can there be more to our perceptions of intergenerational values besides an acknowledgement of age?<span class="q">”</span></blockquote></figure>
+  </div>
+<div class="sbreak" id="genIntro"><div class="lab"><h2 class="label">Implementing the design</h2></div></div>
+  <div class="blk">
+    <div class="full"><figure style="margin:0"><video class="cvid site-wide" controls playsinline preload="metadata" poster="media/gen-walkthrough-poster.jpg" aria-label="Generational Library Site Full Walkthrough video"><source src="media/gen-walkthrough.mp4" type="video/mp4"></video><p class="cap">Generational Library Site Full Walkthrough</p></figure><div class="after"><p class="p">When conceptualizing Generational Libraries, we imagined it would be an in-person space acting as a natural evolution of existing libraries (that traditionally changes based on public needs) with physical and digital touchpoints as a way to facilitate interactions. In order to visualize this layout, an offerings flow for both realms was created by myself and then iterated on with the rest of the team.</p><p class="p">For this intervention, I was mainly responsible for creating the Events Page and helping with the UI and interactions and within the microsite. To see our team&#39;s compiled takeaways (on slide 14) or if you&#39;re interested in the rest of the process click below for our annotated workbook!</p></div><p class="links-out"><a href="https://www.jonathanchoi.ca/img/generational-user-flow.png">View the offerings flow ↗</a><a href="https://www.jonathanchoi.ca/resources/Generational-Libraries-Annoated-Workbook.pdf">Annotated workbook (PDF) ↗</a></p></div>
+  </div>
+<div class="sbreak"><div class="lab"><h2 class="label">The digital experience</h2></div></div>
+  <div class="blk">
+    <div class="cards">
+      <div class="card"><video class="cvid site loopvid hovctl" muted loop playsinline preload="metadata" poster="media/gen-human-books-poster.jpg" aria-label="Human Book Collection demo video"><source src="media/gen-human-books.mp4" type="video/mp4"></video><button class="dd" aria-expanded="false" aria-controls="gcb1"><span>Human Book Collection</span><span class="xb" aria-hidden="true"></span></button><div class="fold" id="gcb1"><div><div class="cbody"><p>Human books provide summaries of an individual&#39;s life story and relevant interests where users can then book follow up in-person sessions for further knowledge sharing.</p></div></div></div></div>
+      <div class="card"><video class="cvid site loopvid hovctl" muted loop playsinline preload="metadata" poster="media/gen-events-poster.jpg" aria-label="Events demo video"><source src="media/gen-events.mp4" type="video/mp4"></video><button class="dd" aria-expanded="false" aria-controls="gcb2"><span>Events</span><span class="xb" aria-hidden="true"></span></button><div class="fold" id="gcb2"><div><div class="cbody"><p>If you are preferring wide group activities or a chance to share your interests and bond with more people, the events page allows users to access community events hosted by the library.</p></div></div></div></div>
+      <div class="card"><video class="cvid site loopvid hovctl" muted loop playsinline preload="metadata" poster="media/gen-journal-poster.jpg" aria-label="Digital Journal demo video"><source src="media/gen-journal.mp4" type="video/mp4"></video><button class="dd" aria-expanded="false" aria-controls="gcb3"><span>Digital Journal</span><span class="xb" aria-hidden="true"></span></button><div class="fold" id="gcb3"><div><div class="cbody"><p>After participating in a library session or event, users gain access to a digital journal where they can memorialize their experience. Physical copies are also available in-person.</p></div></div></div></div>
+    </div>
+  </div>
+<div class="sbreak"><div class="lab"><h2 class="label">The physical experience</h2></div></div>
+  <div class="blk">
+    <p class="p">Each physical asset (although distinct) serves to support each other and the digital experience depending on where the user is on their journey within the library ecosystem.</p>
+    <div class="three">
+      <div><figure style="margin:0"><img class="cimg" src="img/gen-poster.jpg" alt="The Generational Library poster on a concrete wall: “With every person we meet, comes a collection of experiences and life lessons waiting to be tapped into.”" loading="lazy"><p class="cap">Informational Poster</p></figure><div class="after"><p class="p">The poster acts as a call to action notifying people to the Generational Library&#39;s location and website while also hinting to the library&#39;s mission of challenging preconceived notions.</p></div></div>
+      <div><figure style="margin:0"><img class="cimg" src="img/gen-brochure.jpg" alt="The tri-fold onboarding brochure, with panels for human books, a slot for the library card, and the reflection journal." loading="lazy"><p class="cap">Onboarding Brochure</p></figure><div class="after"><p class="p">Upon arriving to the library, new users will then be presented with an onboarding brochure that briefs them on the offerings of the branch and how they can participate. Within the brochure itself is the library card.</p></div></div>
+      <div><figure style="margin:0"><img class="cimg" src="img/gen-card.jpg" alt="Front and back of a personal library card showing an illustrated portrait, the name Alexis Randerthal and interests in candle-making and beatboxing." loading="lazy"><p class="cap">Personal Library Card</p></figure><div class="after"><p class="p">Representing one&#39;s personal interests and general library ID, individuals can use their card to access the on-site materials, facilities and engage in peer-to-peer interactions.</p></div></div>
+    </div>
+  </div>
+<div class="sbreak"><div class="lab"><h2 class="label">Forming the art direction</h2></div></div>
+  <div class="blk">
+    <div class="full"><figure style="margin:0"><img class="cimg nat edge" src="img/gen-moodboard.jpg" alt="Moodboard of references: neon yellow-green accents, monospaced typography, printed catalogues and textured paper, blue-ink business cards and black-and-white portraits." loading="lazy"><p class="cap">Visual Moodboard of Generational Library</p></figure><div class="after"><p class="p">To establish the visual tone for both the digital and physical assets, we aimed to stay true to the core themes of the library: a casual, safe haven that anyone can go to. As we imagined that these spaces (in such a world) will be a common place to go for recreation and informative needs, we took special care to represent this harmonious weaving of generations.</p><p class="p">This was done through type as we chose an analog yet futuristic inspired header font in &quot;Unnamed&quot; to express the bond of the young and old. A simple sans-serif in &quot;Basic Commercial LT Com&quot; was selected as a pair to ensure there is legibility for all audience members.</p><p class="p">For colour, we utilized a neutral palette with accents of neon yellow and blue to communicate energy, brightness and youth. Finally, a textured layer (inspired by printed catalogues) was incorporated as a means to display the authenticity of the different people and experiences within the library.</p></div></div>
+  </div>
+<div class="sbreak"><div class="lab"><h2 class="label">My final thoughts</h2></div></div>
+  <div class="blk"><div>
+    <p class="p">Having come into this course with no real understanding of what &quot;Speculative Design&quot; truly meant, the process was —to say the least— confusing. Despite this, the project has not only given me a new perspective on how to approach design as a whole, but also how I view the world; there are invisibles everywhere that hold things in place and it&#39;s part of our duty as designers and people to seek them out.</p>
+    <p class="p">I can wholeheartedly say the 7 weeks of this project was not only an eye opening experience, but a heart warming one too as it was a joy to be able to work with this team and share ideas and conversations about this topic together.</p>
+  </div></div>
+  <section class="works" id="moreWorksGen">
+    <h2 class="label">Works</h2>
+    <div class="wlist" id="list5"></div>
+    <div class="pv" id="pv5" aria-hidden="true"></div>
+  </section>
+</main>
+
+<footer class="sm">
+  <span class="home">Reach out <span aria-hidden="true">→</span></span>
+  <div class="links">
+    <a href="mailto:jonathanhychoi@gmail.com" id="mailLink" title="jonathanhychoi@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jonathan-choi17/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="docs/Jonathan_Choi_Resume_Winter_2026.pdf" id="resumeLink" target="_blank" rel="noopener">Resume</a>
+  </div>
+  <p class="upd">Designed by hand, created with magic (Winter 2026)</p>
+</footer>
+
+<div id="cs">
+  <div class="scrim" id="scrim"></div>
+  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" aria-hidden="true">
+    <div class="pbar sm"><span id="pkicker">Case study</span><button id="close">Close ✕</button></div>
+    <div class="pbody">
+      <p class="pnum" id="pnum"></p>
+      <h2 class="ptitle" id="ptitle"></h2>
+      <p class="label" id="ptags" style="color:var(--muted)"></p>
+      <div class="pcover" aria-hidden="true"></div>
+      <p class="pnote" id="pnote"></p>
+    </div>
+    <div class="pnav sm"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="gbox" id="gbox" role="dialog" aria-modal="true" aria-labelledby="gtitle" hidden></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Expanded image" hidden></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
