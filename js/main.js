@@ -54,7 +54,8 @@ const mq=matchMedia("(prefers-color-scheme: dark)");
 const isDark=()=>{if(rootEl.dataset.mode)return rootEl.dataset.mode==="dark";const cs=getComputedStyle(rootEl).colorScheme.trim();return cs==="dark"?true:cs==="light"?false:mq.matches};
 const syncMode=()=>{const d=isDark();morphTo(d?1:0);modeBtn.setAttribute("aria-pressed",d);modeBtn.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode")};
 try{const saved=localStorage.getItem("jc-mode");if(saved==="dark"||saved==="light")rootEl.dataset.mode=saved}catch(e){}
-modeBtn.onclick=()=>{const next=isDark()?"light":"dark";rootEl.dataset.mode=next;try{localStorage.setItem("jc-mode",next)}catch(e){}requestAnimationFrame(syncMode)};
+modeBtn.addEventListener("pointerleave",()=>modeBtn.classList.remove("rest"));
+modeBtn.onclick=()=>{modeBtn.classList.add("rest");const next=isDark()?"light":"dark";rootEl.dataset.mode=next;try{localStorage.setItem("jc-mode",next)}catch(e){}requestAnimationFrame(syncMode)};
 new MutationObserver(()=>requestAnimationFrame(syncMode)).observe(rootEl,{attributes:true,attributeFilter:["data-theme","data-mode"]});
 mq.addEventListener("change",syncMode);
 
@@ -413,5 +414,9 @@ if($("gal")){const gal=$("gal"),tiles=[...gal.querySelectorAll(".stw")],wide=mat
    const side=(inner-links.getBoundingClientRect().width-2*16)/2;
    f.classList.toggle("tight",need>side+0.5)};
  new ResizeObserver(fit).observe(f);mq.addEventListener("change",fit);document.fonts&&document.fonts.ready.then(fit);fit()}
+
+/* image stacks: "1/N" count shown on phones and tablets */
+document.querySelectorAll(".gal .stack .stk").forEach(st=>{const n=st.querySelectorAll(".sc").length;if(n<2||st.querySelector(".scount"))return;
+  const c=document.createElement("span");c.className="scount";c.textContent="1/"+n;c.setAttribute("aria-hidden","true");st.appendChild(c)});
 
 }
