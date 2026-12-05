@@ -323,6 +323,11 @@ const openG=(()=>{
     let cur=null,curR=null;
     if(wasOpening){if(isGrid)cur=[...big.children].map(c=>getComputedStyle(c).transform);else curR=rectOf(big);anims.forEach(a=>a.cancel());anims=[]}
     const L=layout(dimsOf(src),desc),to=rectOf(src.querySelector(".st"));
+    // phones/tablets: fade the stack's photo-count chip in while the photos fly back, above them, in its exact spot
+    const chip=src.querySelector(".scount");
+    if(chip&&DUR()&&getComputedStyle(chip).display!=="none"){const r=chip.getBoundingClientRect(),c=chip.cloneNode(true);
+      Object.assign(c.style,{position:"fixed",left:r.left+"px",top:r.top+"px",right:"auto",bottom:"auto",zIndex:4,visibility:"visible"});box.appendChild(c);
+      c.animate([{opacity:0},{opacity:1}],{duration:DUR()*.5,delay:DUR()*.45,easing:"ease-out",fill:"both"})}
     box.classList.remove("show");
     const done=()=>{src.querySelector(".st").style.visibility="";box.hidden=true;box.innerHTML="";big=desc=null;phase=null;anims=[];document.body.style.overflow="";
       if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})};
@@ -415,8 +420,8 @@ if($("gal")){const gal=$("gal"),tiles=[...gal.querySelectorAll(".stw")],wide=mat
    f.classList.toggle("tight",need>side+0.5)};
  new ResizeObserver(fit).observe(f);mq.addEventListener("change",fit);document.fonts&&document.fonts.ready.then(fit);fit()}
 
-/* image stacks: "1/N" count shown on phones and tablets */
+/* image stacks: a stack icon + photo count shown on phones and tablets */
 document.querySelectorAll(".gal .stack .stk").forEach(st=>{const n=st.querySelectorAll(".sc").length;if(n<2||st.querySelector(".scount"))return;
-  const c=document.createElement("span");c.className="scount";c.textContent="1/"+n;c.setAttribute("aria-hidden","true");st.appendChild(c)});
+  const c=document.createElement("span");c.className="scount";c.setAttribute("aria-hidden","true");c.innerHTML='<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><rect x="1" y="3.5" width="7.5" height="7.5" rx="1.2"/><path d="M3.5 1h6.3c.66 0 1.2.54 1.2 1.2v6.3"/></svg><span>'+n+'</span>';st.appendChild(c)});
 
 }

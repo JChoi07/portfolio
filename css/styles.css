@@ -252,11 +252,12 @@ footer .links a:hover{color:var(--accent)}
 .greset.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .45s cubic-bezier(.34,1.8,.5,1),visibility 0s,background-color .2s,color .2s}
 .gal.resetting .stw{transition:left .9s cubic-bezier(.2,.8,.2,1),top .9s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)!important}
 @media(max-width:820px){.greset{display:none}}
-/* phones/tablets: a stack shows just its top photo plus a "1/N" count (Figma 1351-747); the other cards sit hidden underneath */
-.stk .scount{display:none}
+/* phones/tablets: a stack shows just its top photo plus a chip with a stack icon and the photo count (based on Figma 1351-747); the other cards sit hidden underneath */
+.stk .scount,.gbox .scount{display:none}
+.scount svg{display:block;flex:none}
 @media(max-width:820px){
   .stk .sc:not(:first-child){opacity:0;transform:none!important}
-  .stk .scount{display:block;position:absolute;right:10px;bottom:8px;z-index:5;padding:2px 6px;border-radius:999px;background:rgba(247,246,246,.9);color:#1c1c1c;font-size:11px;line-height:13px;letter-spacing:.02em;pointer-events:none;font-variant-numeric:tabular-nums}
+  .stk .scount,.gbox .scount{display:flex;align-items:center;gap:4px;position:absolute;right:10px;bottom:8px;z-index:5;padding:3px 7px 3px 6px;border-radius:999px;background:rgba(247,246,246,.9);color:#1c1c1c;font-size:11px;line-height:13px;letter-spacing:.02em;pointer-events:none;font-variant-numeric:tabular-nums}
 }
 .stw{position:absolute;transform:translate3d(calc(var(--px)*var(--z)*18px),calc(var(--py)*var(--z)*18px),0);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .st{background:var(--slot);overflow:hidden;animation:drift 14s ease-in-out infinite alternate;animation-delay:calc(var(--dd) * -1)}
