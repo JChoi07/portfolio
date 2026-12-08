@@ -66,6 +66,7 @@ header,footer,nav,.panel,.pbar{transition:background-color .4s,border-color .4s,
 /* Hero */
 /* Landing (Figma 1364-735): copy centred on the page in a 1467px-at-1920 column, lines left-aligned; down arrow below */
 .hero{min-height:calc(100svh - 42px);display:grid;grid-template-rows:1.26fr auto auto 1fr;justify-items:center;padding:20px var(--pad) 28px} /* text + arrow centred together (offset evens out the line spacing above "Hello there!") */
+@media(min-width:1440px){.hero{grid-template-rows:1.445fr auto auto 1fr}} /* a little more space above the text on large screens */
 .hcopy{grid-row:2;width:fit-content;max-width:min(100%,76.4vw);display:flex;flex-direction:column;gap:clamp(12px,1.3vw,25px)}
 .hcopy .big{display:flex;flex-direction:column;gap:clamp(6px,.83vw,16px);line-height:1.2}
 .hero .acc{color:var(--accent)}
