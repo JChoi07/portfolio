@@ -25,7 +25,7 @@ document.documentElement.classList.add("no-anim");addEventListener("DOMContentLo
         <a href="galaxy.html" id="galaxyLink">The Galaxy</a>
       </nav>
       <div class="clock">
-        <button class="mode" id="mode" aria-pressed="false" aria-label="Switch to dark mode"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" style="fill:var(--ic1)"/><path id="morph" d="M13 2.6A4.2 4.2 0 1 1 12.99 2.6Z" fill="#7041f9"/></svg></button>
+        <button class="mode" id="mode" aria-pressed="false" aria-label="Switch to dark mode"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" style="fill:var(--ic1)"/><path id="morph" d="M13 2.6A4.2 4.2 0 1 1 12.99 2.6Z" fill="#4D4DFF"/></svg></button>
         <span><span id="time"></span><span class="zone"> (YVR)</span></span><script>/* show the real Vancouver time before the page first paints (main script keeps it updated) */try{document.getElementById("time").textContent=new Intl.DateTimeFormat("en-CA",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Vancouver"}).format(new Date())}catch(e){}</script>
       </div>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
@@ -35,12 +35,15 @@ document.documentElement.classList.add("no-anim");addEventListener("DOMContentLo
 
 <main id="top">
   <section class="hero">
+    <div class="hcopy">
     <p class="hello">Hello there!</p>
     <h1 class="big">
-      <span class="line">I’m a <span class="nb">UX + Interaction</span> <span class="slot"><img src="img/designer.gif" alt="" loading="eager"></span> Designer,</span>
-      <span class="line">video production fanatic, <span class="slot r"><img src="img/video.gif" alt="" loading="eager"></span> and</span>
-      <span class="line"><span class="slot"><img src="img/glasses.gif" alt="" loading="eager"></span> glasses wearing enthusiast.</span>
+      <span class="line">I’m a <span class="acc nb">UX + Interaction</span> <span class="slot"><img src="img/designer.gif" alt="" loading="eager"></span> <span class="acc">Designer,</span></span>
+      <span class="line"><span class="acc">video production fanatic,</span> <span class="slot r"><img src="img/video.gif" alt="" loading="eager"></span> and</span>
+      <span class="line"><span class="slot"><img src="img/glasses.gif" alt="" loading="eager"></span> <span class="acc">glasses wearing</span> enthusiast.</span>
     </h1>
+    </div>
+    <a class="down" href="#works" aria-label="Scroll down to Works"><svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="40" cy="40" r="39" stroke-width="2" stroke="currentColor"/><path d="M40 22.3706L38.5 22.3706L38.5 56.6507L40 56.6507L41.5 56.6507L41.5 22.3706L40 22.3706ZM38.9393 57.7114C39.5251 58.2972 40.4749 58.2972 41.0607 57.7114L50.6066 48.1655C51.1924 47.5797 51.1924 46.6299 50.6066 46.0441C50.0208 45.4584 49.0711 45.4584 48.4853 46.0441L40 54.5294L31.5147 46.0441C30.9289 45.4584 29.9792 45.4584 29.3934 46.0441C28.8076 46.6299 28.8076 47.5797 29.3934 48.1655L38.9393 57.7114Z" fill="currentColor"/></svg></a>
   </section>
 
   <section class="works" id="works">

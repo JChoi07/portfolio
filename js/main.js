@@ -70,7 +70,7 @@ const cpt=a=>[CX+R*Math.cos(a),CY+R*Math.sin(a)];
 const CIRC=[0,1,2,3,4,5,6,7].map(i=>{const a0=ang(i),a1=ang(i+1),p=cpt(a0),q=cpt(a1);
   return [p[0]-K*Math.sin(a0),p[1]+K*Math.cos(a0),q[0]+K*Math.sin(a1),q[1]-K*Math.cos(a1),q[0],q[1]]}).flat();
 const START_S=starPts[0],START_C=cpt(ang(0));
-const RED=[255,7,7],PURPLE=[112,65,249];
+const RED=[255,7,7],PURPLE=[77,77,255];
 const lerp=(a,b,t)=>a+(b-a)*t;
 let mt=null,mtarget=0,manim=0;
 const drawMorph=t=>{ // t: 0 = circle (light), 1 = star (dark)
@@ -402,7 +402,7 @@ if($("gal")){const gal=$("gal"),tiles=[...gal.querySelectorAll(".stw")],wide=mat
 /* header: slides away when scrolling down, comes back when scrolling up */
 {let lastY=scrollY,ticking=false;
  const onScroll=()=>{const y=scrollY,dy=y-lastY;
-   if(y<80||hdr.classList.contains("menu-open")||hdr.contains(document.activeElement)&&document.activeElement!==document.body)hdr.classList.remove("hide");
+   if(y<80||hdr.classList.contains("menu-open")||hdr.querySelector(":focus-visible"))hdr.classList.remove("hide");
    else if(dy>6)hdr.classList.add("hide");
    else if(dy<-6)hdr.classList.remove("hide");
    if(Math.abs(dy)>6||y<80)lastY=y;ticking=false};
