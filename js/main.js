@@ -424,4 +424,28 @@ if($("gal")){const gal=$("gal"),tiles=[...gal.querySelectorAll(".stw")],wide=mat
 document.querySelectorAll(".gal .stack .stk").forEach(st=>{const n=st.querySelectorAll(".sc").length;if(n<2||st.querySelector(".scount"))return;
   const c=document.createElement("span");c.className="scount";c.setAttribute("aria-hidden","true");c.innerHTML='<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><rect x="1" y="3.5" width="7.5" height="7.5" rx="1.2"/><path d="M3.5 1h6.3c.66 0 1.2.54 1.2 1.2v6.3"/></svg><span>'+n+'</span>';st.appendChild(c)});
 
+/* Refresh keeps your place: remember which element was at the top of the screen (not a raw pixel position),
+   then return to it and hold it there while images and fonts above it finish loading. This stops the page
+   drifting further down on each refresh. */
+{try{history.scrollRestoration="manual"}catch(_){}
+ const KEY="jc-scroll:"+location.pathname+location.hash,all=()=>document.body.getElementsByTagName("*");
+ const ltop=el=>{let t=0;for(let e=el;e;e=e.offsetParent)t+=e.offsetTop;return t};
+ const save=()=>{try{const y=scrollY;if(y<4){sessionStorage.removeItem(KEY);return}
+   const hb=(document.querySelector("header")||{}).offsetHeight||0;let el=document.elementFromPoint(innerWidth/2,hb+8);
+   while(el&&el!==document.body&&(el.offsetHeight<8||!("offsetTop" in el)))el=el.parentElement;
+   if(!el||el===document.body||el===document.documentElement){sessionStorage.setItem(KEY,JSON.stringify({y}));return}
+   const list=all();let i=-1;for(let k=0;k<list.length;k++)if(list[k]===el){i=k;break}
+   sessionStorage.setItem(KEY,JSON.stringify({i,off:ltop(el)-y,y}))}catch(_){}};
+ addEventListener("pagehide",save);addEventListener("beforeunload",save);
+ let st=null;try{st=JSON.parse(sessionStorage.getItem(KEY)||"null")}catch(_){}
+ const nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];
+ if(st&&(!nav||nav.type==="reload"||nav.type==="back_forward")){
+   let stop=false;const quit=()=>{stop=true};["wheel","touchstart","keydown","pointerdown"].forEach(t=>addEventListener(t,quit,{once:true,passive:true}));
+   const go=()=>{if(stop)return;const el=st.i>=0?all()[st.i]:null;
+     const y=el&&el.isConnected?ltop(el)-st.off:st.y;if(Math.abs(scrollY-y)>.5)window.scrollTo({top:Math.max(0,y),behavior:"instant"})};
+   go();requestAnimationFrame(go);document.fonts&&document.fonts.ready.then(go);addEventListener("load",go);
+   document.querySelectorAll("img,video").forEach(m=>{m.addEventListener("load",go,{once:true});m.addEventListener("loadedmetadata",go,{once:true})});
+   setTimeout(()=>{go();stop=true},2500);
+ }}
+
 }
