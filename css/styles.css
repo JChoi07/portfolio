@@ -19,16 +19,16 @@ html.no-anim,html.no-anim body,html.no-anim header,html.no-anim header *,html.no
 /* VOICE: quiet, confident, editorial portfolio — straight from the Figma frame "Homepage Webflow 1".
    IDEA: an index — big numbered works list, hairline rules, one violet accent.
    PICTURE: the oversized hero sentence with inline media slots.
-   COLOUR and TYPE: #f7f6f6 ground, #1c1c1c ink, #4D4DFF accent; PP Neue Montreal (self-hosted in fonts/).
+   COLOUR and TYPE: #f7f6f6 ground, #1c1c1c ink, #4E47FE accent; PP Neue Montreal (self-hosted in fonts/).
    LAYOUT: 1920 artboard scaled fluidly; sticky header, hero, works, about, footer. */
 :root{color-scheme:light dark;
   /* light = Homepage Webflow 1; dark = Figma "Home Page Version 5" palette */
   --bg:light-dark(#f7f6f6,#1c1c1c);--ink:light-dark(#1c1c1c,#f7f6f6);--black:light-dark(#161515,#f7f6f6);
-  --muted:light-dark(#676767,#a3a3a3);--accent:light-dark(#4D4DFF,#ff0707);--slot:light-dark(#d9d9d9,#2e2e2e);
-  --rule:light-dark(#1c1c1c,#f7f6f6);--ic1:light-dark(#1c1c1c,#f7f6f6);--ic2:light-dark(#4D4DFF,transparent);--ic3:light-dark(transparent,#ff0707);--pad:clamp(16px,1.875vw,36px)}
+  --muted:light-dark(#676767,#a3a3a3);--accent:light-dark(#4E47FE,#ff0707);--slot:light-dark(#d9d9d9,#2e2e2e);
+  --rule:light-dark(#1c1c1c,#f7f6f6);--ic1:light-dark(#1c1c1c,#f7f6f6);--ic2:light-dark(#4E47FE,transparent);--ic3:light-dark(transparent,#ff0707);--pad:clamp(16px,1.875vw,36px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* the clock-icon switch sets data-mode, which wins over the viewer's data-theme */
-:root[data-mode=light]{color-scheme:light;--bg:#f7f6f6;--ink:#1c1c1c;--black:#161515;--muted:#676767;--accent:#4D4DFF;--slot:#d9d9d9;--rule:#1c1c1c;--ic1:#1c1c1c;--ic2:#4D4DFF;--ic3:transparent}
+:root[data-mode=light]{color-scheme:light;--bg:#f7f6f6;--ink:#1c1c1c;--black:#161515;--muted:#676767;--accent:#4E47FE;--slot:#d9d9d9;--rule:#1c1c1c;--ic1:#1c1c1c;--ic2:#4E47FE;--ic3:transparent}
 :root[data-mode=dark]{color-scheme:dark;--bg:#1c1c1c;--ink:#f7f6f6;--black:#f7f6f6;--muted:#a3a3a3;--accent:#ff0707;--slot:#2e2e2e;--rule:#f7f6f6;--ic1:#f7f6f6;--ic2:transparent;--ic3:#ff0707}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:42px;scrollbar-gutter:stable} /* keep the scrollbar's space reserved so pages and lightboxes never shift sideways */
