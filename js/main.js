@@ -70,7 +70,7 @@ const cpt=a=>[CX+R*Math.cos(a),CY+R*Math.sin(a)];
 const CIRC=[0,1,2,3,4,5,6,7].map(i=>{const a0=ang(i),a1=ang(i+1),p=cpt(a0),q=cpt(a1);
   return [p[0]-K*Math.sin(a0),p[1]+K*Math.cos(a0),q[0]+K*Math.sin(a1),q[1]-K*Math.cos(a1),q[0],q[1]]}).flat();
 const START_S=starPts[0],START_C=cpt(ang(0));
-const RED=[255,7,7],PURPLE=[78,71,254];
+const RED=[255,7,7],PURPLE=[0,91,244];
 const lerp=(a,b,t)=>a+(b-a)*t;
 let mt=null,mtarget=0,manim=0;
 const drawMorph=t=>{ // t: 0 = circle (light), 1 = star (dark)

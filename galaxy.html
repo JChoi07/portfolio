@@ -25,7 +25,7 @@ document.documentElement.classList.add("no-anim");addEventListener("DOMContentLo
         <a href="galaxy.html" id="galaxyLink" aria-current="page">The Galaxy</a>
       </nav>
       <div class="clock">
-        <button class="mode" id="mode" aria-pressed="false" aria-label="Switch to dark mode"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" style="fill:var(--ic1)"/><path id="morph" d="M13 2.6A4.2 4.2 0 1 1 12.99 2.6Z" fill="#4E47FE"/></svg></button>
+        <button class="mode" id="mode" aria-pressed="false" aria-label="Switch to dark mode"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" style="fill:var(--ic1)"/><path id="morph" d="M13 2.6A4.2 4.2 0 1 1 12.99 2.6Z" fill="#005BF4"/></svg></button>
         <span><span id="time"></span><span class="zone"> (YVR)</span></span><script>/* show the real Vancouver time before the page first paints (main script keeps it updated) */try{document.getElementById("time").textContent=new Intl.DateTimeFormat("en-CA",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Vancouver"}).format(new Date())}catch(e){}</script>
       </div>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
