@@ -77,7 +77,7 @@ header,footer,nav,.panel,.pbar{transition:background-color .4s,border-color .4s,
 @media(max-width:700px){
   .hero{padding-inline:clamp(16px,9.45vw,37px);grid-template-rows:1.17fr auto auto 1fr;padding-top:20px;padding-bottom:28px}
   .hcopy{width:100%;max-width:100%;gap:16px}
-  .hcopy .big{display:block;font-size:clamp(24px,8.6vw,34px);line-height:1.333;letter-spacing:0} /* sized so "I'm a UX + Interaction" fits on one line */
+  .hcopy .big{display:block;font-size:clamp(24px,9.35vw,60px);line-height:1.333;letter-spacing:0} /* phone landing text size */
   .hero .slot{display:none}
   .hero .line{display:inline}
   .hcopy .hello{font-size:clamp(20px,6.1vw,24px)}
