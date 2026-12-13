@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UBC Venture Funds Microsite — Jonathan Choi</title>
+<meta name="description" content="UBC Venture Funds Microsite: a UX, UI, interaction design and branding case study by Jonathan Choi.">
+<link rel="icon" type="image/png" href="img/favicon.png?v=2026-12-08">
+<link rel="preload" href="fonts/PPNeueMontreal-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PPNeueMontreal-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* before anything is drawn: apply the saved light/dark choice, and hold back transitions for the first frame
+   so nothing (header, nav, colours) animates while a page loads */
+try{var m=localStorage.getItem("jc-mode");if(m==="dark"||m==="light")document.documentElement.dataset.mode=m}catch(e){}
+document.documentElement.classList.add("no-anim");addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("no-anim")})})});</script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="ubc">
+<header>
+  <div class="hrow sm">
+    <a class="home" href="index.html">Jonathan Choi</a>
+    <div class="hright">
+      <nav id="mainnav">
+        <a href="index.html#works" data-s="works">Works</a>
+        <a href="index.html#about" data-s="about">About Me</a>
+        <a href="galaxy.html" id="galaxyLink">The Galaxy</a>
+      </nav>
+      <div class="clock">
+        <button class="mode" id="mode" aria-pressed="false" aria-label="Switch to dark mode"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" style="fill:var(--ic1)"/><path id="morph" d="M13 2.6A4.2 4.2 0 1 1 12.99 2.6Z" fill="#005BF4"/></svg></button>
+        <span><span id="time"></span><span class="zone"> (YVR)</span></span><script>/* show the real Vancouver time before the page first paints (main script keeps it updated) */try{document.getElementById("time").textContent=new Intl.DateTimeFormat("en-CA",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Vancouver"}).format(new Date())}catch(e){}</script>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="ubc" class="case">
+  <section class="chero">
+    <div class="chead">
+      <h1 class="ttl"><span class="num">01</span><span class="tx"><span>UBC Venture Funds Microsite</span><span class="tags">UX + UI Design, Interaction Design, Branding</span></span></h1>
+    </div>
+    <div>
+      <img class="cimg" src="img/hero-ubc.jpg" alt="The University of British Columbia crest and wordmark with the line Venture Funds Microsite Reimagined, on navy">
+      <div class="desc">
+        <div>
+          <p class="meta">Role: Lead Designer<br>Duration: 2025–26<br>Tools: Figma</p>
+          <a class="cta" href="#ubcOut" data-to="ubcOut">View Project</a>
+        </div>
+        <div class="dtext"><p class="p">UBC Venture Funds is an early-stage investment initiative affiliated with the University of British Columbia (UBC), focused on helping entrepreneurs transform innovative research and groundbreaking ideas into successful businesses.</p><p class="p">As part of a project to develop a new website under the existing UBC WordPress ecosystem, I designed a refreshed online experience that brings clarity to the organization&#x27;s mission, highlights its investment approach, and makes it easier for entrepreneurs, investors, and the broader innovation community to explore its work.</p><p class="p">[FULL CASE STUDY COMING SOON]</p></div>
+      </div>
+    </div>
+  </section>
+<div class="sbreak first" id="ubcOut"><div class="lab"><h2 class="label">Intervention</h2></div></div>
+  <div class="blk"><div class="full"><figure style="margin:0"><img class="cimg nat clear" src="img/ubc-before-after.webp" alt="The old UBC Venture Funds page, a plain text layout, beside the redesigned homepage with a full-width campus photo and the headline From UBC Research to Real-World Impact" loading="lazy"><p class="cap">Translating an old archaic layout into a modern build</p></figure></div></div>
+  <div class="blk"><div class="two"><figure style="margin:0"><img class="cimg nat edge" src="img/ubc-imagery.jpg" alt="Two banner photos of people collaborating at a table, washed in a light blue gradient that fades to near-white on the left" loading="lazy"><p class="cap">Establishing a new sub brand visual image treatment</p></figure><figure style="margin:0"><img class="cimg nat edge" src="img/ubc-cards.jpg" alt="Venture Fund Values section with three numbered cards: UBC’s Seed Fund, Made for Ventures and Made for Donors" loading="lazy"><p class="cap">Creating new scalable card components</p></figure></div></div>
+  <section class="works" id="moreWorks6">
+    <h2 class="label">Works</h2>
+    <div class="wlist" id="list6"></div>
+    <div class="pv" id="pv6" aria-hidden="true"></div>
+  </section>
+</main>
+
+<footer class="sm">
+  <span class="home">Reach out <span aria-hidden="true">→</span></span>
+  <div class="links">
+    <a href="mailto:jonathanhychoi@gmail.com" id="mailLink" title="jonathanhychoi@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jonathan-choi17/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="docs/Jonathan_Choi_Resume_Winter_2026.pdf?v=2026-12-12" id="resumeLink" target="_blank" rel="noopener">Resume</a>
+  </div>
+  <p class="upd">Designed by hand, created with magic (Winter 2026)</p>
+</footer>
+
+<div id="cs">
+  <div class="scrim" id="scrim"></div>
+  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" aria-hidden="true">
+    <div class="pbar sm"><span id="pkicker">Case study</span><button id="close">Close ✕</button></div>
+    <div class="pbody">
+      <p class="pnum" id="pnum"></p>
+      <h2 class="ptitle" id="ptitle"></h2>
+      <p class="label" id="ptags" style="color:var(--muted)"></p>
+      <div class="pcover" aria-hidden="true"></div>
+      <p class="pnote" id="pnote"></p>
+    </div>
+    <div class="pnav sm"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="gbox" id="gbox" role="dialog" aria-modal="true" aria-labelledby="gtitle" hidden></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Expanded image" hidden></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

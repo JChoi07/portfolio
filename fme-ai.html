@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FME AI Chat Assist — Jonathan Choi</title>
+<meta name="description" content="FME AI Chat Assist: a product and interaction design case study by Jonathan Choi.">
+<link rel="icon" type="image/png" href="img/favicon.png?v=2026-12-08">
+<link rel="preload" href="fonts/PPNeueMontreal-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PPNeueMontreal-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* before anything is drawn: apply the saved light/dark choice, and hold back transitions for the first frame
+   so nothing (header, nav, colours) animates while a page loads */
+try{var m=localStorage.getItem("jc-mode");if(m==="dark"||m==="light")document.documentElement.dataset.mode=m}catch(e){}
+document.documentElement.classList.add("no-anim");addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("no-anim")})})});</script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="fmeai">
+<header>
+  <div class="hrow sm">
+    <a class="home" href="index.html">Jonathan Choi</a>
+    <div class="hright">
+      <nav id="mainnav">
+        <a href="index.html#works" data-s="works">Works</a>
+        <a href="index.html#about" data-s="about">About Me</a>
+        <a href="galaxy.html" id="galaxyLink">The Galaxy</a>
+      </nav>
+      <div class="clock">
+        <button class="mode" id="mode" aria-pressed="false" aria-label="Switch to dark mode"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" style="fill:var(--ic1)"/><path id="morph" d="M13 2.6A4.2 4.2 0 1 1 12.99 2.6Z" fill="#005BF4"/></svg></button>
+        <span><span id="time"></span><span class="zone"> (YVR)</span></span><script>/* show the real Vancouver time before the page first paints (main script keeps it updated) */try{document.getElementById("time").textContent=new Intl.DateTimeFormat("en-CA",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Vancouver"}).format(new Date())}catch(e){}</script>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="fmeai" class="case">
+  <section class="chero">
+    <div class="chead">
+      <h1 class="ttl"><span class="num">03</span><span class="tx"><span>FME AI Chat Assist</span><span class="tags">Product Design, UX Design, Interaction Design</span></span></h1>
+    </div>
+    <div>
+      <img class="cimg" src="img/hero-safe.jpg" alt="Safe Software logo on black">
+      <div class="desc">
+        <div>
+          <p class="meta">Role: Co-Lead Designer<br>Duration: 7 Weeks, 2025<br>Tools: Figma, Jira</p>
+          <a class="cta" href="#fmeaiOut" data-to="fmeaiOut">View Project</a>
+        </div>
+        <div class="dtext"><p class="p">Safe Software is a technology company specializing in data integration and automation. Its flagship platform, FME (Feature Manipulation Engine), enables organizations to seamlessly connect, transform, validate, and automate data workflows across hundreds of different systems, formats, and applications.</p><p class="p">As part of a project aimed to improve the learning curve of FME in order to reduce the amount of time needed to create value in the platform, I helped design a revamped AI chat experience that provided tools for quickly understanding a workspace.</p><p class="p">[FULL CASE STUDY COMING SOON]</p></div>
+      </div>
+    </div>
+  </section>
+<div class="sbreak first" id="fmeaiOut"><div class="lab"><h2 class="label">Intervention</h2></div></div>
+  <div class="blk"><div class="two"><figure style="margin:0"><img class="cimg nat edge" src="img/fmeai-chat.jpg" alt="Two FME AI Assist panels: a welcome screen with suggested prompts, and a conversation where suggested transformers each have an Add to Workspace button" loading="lazy"><p class="cap">Creating a new AI chat workflow with “Action card” components</p></figure><figure style="margin:0"><img class="cimg nat edge" src="img/fmeai-components.jpg" alt="FME AI Assist component library: category selection, AI Assist buttons, toggles, radio buttons, AI chat blocks, selection block, button group and bottom bar" loading="lazy"><p class="cap">Establishing UI components for new system</p></figure></div></div>
+  <div class="blk"><div class="full"><figure style="margin:0"><img class="cimg nat edge" src="img/fmeai-canvas.jpg" alt="FME Workbench with AI Assist open: asked to summarize the workspace, it returns an AI Workbench Summary card with an Add to Workspace button while the related transformers glow on the canvas" loading="lazy"><p class="cap">Connecting AI chat to contextually affect the canvas for workflow configuration</p></figure></div></div>
+  <section class="works" id="moreWorks8">
+    <h2 class="label">Works</h2>
+    <div class="wlist" id="list8"></div>
+    <div class="pv" id="pv8" aria-hidden="true"></div>
+  </section>
+</main>
+
+<footer class="sm">
+  <span class="home">Reach out <span aria-hidden="true">→</span></span>
+  <div class="links">
+    <a href="mailto:jonathanhychoi@gmail.com" id="mailLink" title="jonathanhychoi@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jonathan-choi17/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="docs/Jonathan_Choi_Resume_Winter_2026.pdf?v=2026-12-12" id="resumeLink" target="_blank" rel="noopener">Resume</a>
+  </div>
+  <p class="upd">Designed by hand, created with magic (Winter 2026)</p>
+</footer>
+
+<div id="cs">
+  <div class="scrim" id="scrim"></div>
+  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" aria-hidden="true">
+    <div class="pbar sm"><span id="pkicker">Case study</span><button id="close">Close ✕</button></div>
+    <div class="pbody">
+      <p class="pnum" id="pnum"></p>
+      <h2 class="ptitle" id="ptitle"></h2>
+      <p class="label" id="ptags" style="color:var(--muted)"></p>
+      <div class="pcover" aria-hidden="true"></div>
+      <p class="pnote" id="pnote"></p>
+    </div>
+    <div class="pnav sm"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="gbox" id="gbox" role="dialog" aria-modal="true" aria-labelledby="gtitle" hidden></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Expanded image" hidden></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

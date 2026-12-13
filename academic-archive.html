@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academic Archive — Jonathan Choi</title>
+<meta name="description" content="Academic Archive: earlier UX, UI, interaction and speculative design projects by Jonathan Choi.">
+<link rel="icon" type="image/png" href="img/favicon.png?v=2026-12-08">
+<link rel="preload" href="fonts/PPNeueMontreal-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/PPNeueMontreal-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* before anything is drawn: apply the saved light/dark choice, and hold back transitions for the first frame
+   so nothing (header, nav, colours) animates while a page loads */
+try{var m=localStorage.getItem("jc-mode");if(m==="dark"||m==="light")document.documentElement.dataset.mode=m}catch(e){}
+document.documentElement.classList.add("no-anim");addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.remove("no-anim")})})});</script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="archive">
+<header>
+  <div class="hrow sm">
+    <a class="home" href="index.html">Jonathan Choi</a>
+    <div class="hright">
+      <nav id="mainnav">
+        <a href="index.html#works" data-s="works">Works</a>
+        <a href="index.html#about" data-s="about">About Me</a>
+        <a href="galaxy.html" id="galaxyLink">The Galaxy</a>
+      </nav>
+      <div class="clock">
+        <button class="mode" id="mode" aria-pressed="false" aria-label="Switch to dark mode"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" style="fill:var(--ic1)"/><path id="morph" d="M13 2.6A4.2 4.2 0 1 1 12.99 2.6Z" fill="#005BF4"/></svg></button>
+        <span><span id="time"></span><span class="zone"> (YVR)</span></span><script>/* show the real Vancouver time before the page first paints (main script keeps it updated) */try{document.getElementById("time").textContent=new Intl.DateTimeFormat("en-CA",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/Vancouver"}).format(new Date())}catch(e){}</script>
+      </div>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="archive" class="case">
+  <section class="chero">
+    <div class="chead">
+      <h1 class="ttl"><span class="num">05</span><span class="tx"><span>Academic Archive</span><span class="tags">UX Design, UI Design, Interaction Design, Speculative Design</span></span></h1>
+    </div>
+    <div>
+      <img class="cimg" src="img/pv-archive.gif" alt="Cycling covers of four school projects: LCS Fan Experience, NYT Playlists, Untangled and Generational Library">
+      <div class="desc">
+        <div>
+          <p class="meta">Role: Various<br>Duration: 2019–2025<br>Tools: Figma, Adobe Premiere, Adobe After Effects</p>
+          <a class="cta" href="#archGallery" data-to="archGallery">View Gallery</a>
+        </div>
+        <div class="dtext"><p class="p">Before the real-world projects came the school projects. Here&#x27;s a collection of academic explorations, experiments, and ideas that helped shape the way I think about design today. Spanning UX, interaction, and experience design, these projects were all about trying new things, solving problems, and seeing where a little curiosity could take me.</p><p class="p">Here is a gallery of some of this work; reach out if you want to learn more!</p></div>
+      </div>
+    </div>
+  </section>
+<div class="sbreak first" id="archGallery"><div class="lab"><h2 class="label">Gallery</h2></div></div>
+  <div class="blk"><div class="two agal"><figure class="atile"><video class="cvid" controls playsinline preload="metadata" poster="media/lcs-solution-poster.jpg" aria-label="League Championship Series Fan Experience: user scenario walkthrough video"><source src="media/lcs-solution.mp4" type="video/mp4"></video><p class="cap">League Championship Series Fan Experience</p></figure><figure class="atile"><video class="cvid" controls playsinline preload="metadata" poster="media/gen-walkthrough-poster.jpg" aria-label="Generational Library Microsite and Assets: full site walkthrough video"><source src="media/gen-walkthrough.mp4" type="video/mp4"></video><p class="cap">Generational Library Microsite and Assets</p></figure><figure class="atile"><video class="cvid" controls playsinline preload="metadata" poster="media/nyt-solution-poster.jpg" aria-label="New York Times Playlists: user scenario walkthrough video"><source src="media/nyt-solution.mp4" type="video/mp4"></video><p class="cap">New York Times Playlists</p></figure><figure class="atile"><video class="cvid" controls playsinline preload="metadata" poster="media/watg-solution-poster.jpg" aria-label="Wool and the Gang’s Untangled: user scenario walkthrough video"><source src="media/watg-solution.mp4" type="video/mp4"></video><p class="cap">Wool and the Gang’s Untangled</p></figure></div></div>
+  <section class="works" id="moreWorks10">
+    <h2 class="label">Works</h2>
+    <div class="wlist" id="list10"></div>
+    <div class="pv" id="pv10" aria-hidden="true"></div>
+  </section>
+</main>
+
+<footer class="sm">
+  <span class="home">Reach out <span aria-hidden="true">→</span></span>
+  <div class="links">
+    <a href="mailto:jonathanhychoi@gmail.com" id="mailLink" title="jonathanhychoi@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/jonathan-choi17/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="docs/Jonathan_Choi_Resume_Winter_2026.pdf?v=2026-12-12" id="resumeLink" target="_blank" rel="noopener">Resume</a>
+  </div>
+  <p class="upd">Designed by hand, created with magic (Winter 2026)</p>
+</footer>
+
+<div id="cs">
+  <div class="scrim" id="scrim"></div>
+  <aside class="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle" aria-hidden="true">
+    <div class="pbar sm"><span id="pkicker">Case study</span><button id="close">Close ✕</button></div>
+    <div class="pbody">
+      <p class="pnum" id="pnum"></p>
+      <h2 class="ptitle" id="ptitle"></h2>
+      <p class="label" id="ptags" style="color:var(--muted)"></p>
+      <div class="pcover" aria-hidden="true"></div>
+      <p class="pnote" id="pnote"></p>
+    </div>
+    <div class="pnav sm"><button id="prev">← Previous</button><button id="next">Next →</button></div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="gbox" id="gbox" role="dialog" aria-modal="true" aria-labelledby="gtitle" hidden></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Expanded image" hidden></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

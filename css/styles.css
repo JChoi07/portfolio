@@ -89,6 +89,8 @@ header,footer,nav,.panel,.pbar{transition:background-color .4s,border-color .4s,
 .big{font-size:clamp(31px,4.5vw,86px);color:var(--black);letter-spacing:-.01em}
 .line{display:flex;flex-wrap:wrap;align-items:center;column-gap:.25em;row-gap:.1em}
 .nb{white-space:nowrap}
+/* tablets: larger landing text so the copy fills more of the width */
+@media(min-width:701px) and (max-width:1279px){.hcopy{max-width:min(100%,90vw)}.big{font-size:min(6.1vw,calc(82px - 1.9vw))}.hello{font-size:min(3.05vw,calc(41px - .95vw))}.down{width:clamp(56px,6.5vw,72px)}} /* full size up to 1024px, easing back to the desktop size by 1280px */
 .slot{display:inline-block;position:relative;width:2.083em;height:1em;background:var(--slot);flex:none;overflow:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .slot:hover{transform:scale(1.4) rotate(-3deg)}
@@ -182,6 +184,13 @@ footer .links a:hover{color:var(--accent)}
 .case .p+.p{margin-top:1.25em}
 .cimg{display:block;width:100%;height:clamp(220px,31.25vw,600px);background:var(--slot);object-fit:cover}
 .cimg.nat{height:auto;object-fit:contain}
+.cimg.clear{background:none;outline:none} /* image with its own transparent background: let the page show through */
+/* image slots still waiting for media */
+.cimg.ph{background:light-dark(#d9d9d9,#2c2c2c)}
+/* Academic Archive gallery: each project's final walkthrough video, all in the same 16:9 frame so the rows line up */
+.atile{margin:0}
+.agal .cvid{aspect-ratio:16/9;width:100%;height:auto}
+.agal{row-gap:clamp(32px,3.3vw,64px)}
 .cimg.edge{border:1px solid light-dark(#d6d5d1,#3a3a3a)}
 .cvid.wide{aspect-ratio:2250/818}
 .cvid.tall{aspect-ratio:auto;height:clamp(320px,31.25vw,600px)}

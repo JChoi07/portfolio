@@ -1,21 +1,23 @@
 {
 const works=[
-  {t:"League Championship Series Fan Experience",g:"Experience Design, UX + UI Design, Interaction Design"},
-  {t:"New York Times Playlists",g:"Experience Design, UX Design, Interaction Design"},
-  {t:"Wool and the Gang’s Untangled",g:"Experience Design, UX Design, Interaction Design"},
-  {t:"Generational Library Microsite and Assets",g:"Speculative Design, UX Design, Interaction Design"}
+  {t:"UBC Venture Funds Microsite",g:"UX Design, UI Design, Interaction Design, Branding"},
+  {t:"Helping New Users in Less than 5 minutes",g:"Product Design, Interaction Design"},
+  {t:"FME AI Chat Assist",g:"Product Design, Interaction Design"},
+  {t:"Design Systems Collection",g:"Product Design"},
+  {t:"Academic Archive",g:"UX Design, UI Design, Interaction Design, Speculative Design"}
 ];
 const pad=n=>String(n).padStart(2,"0");
 const $=id=>document.getElementById(id);
 const itemHTML=i=>`<button class="item" data-i="${i}"><span class="ttl"><span class="num">${pad(i+1)}</span><span class="tx"><span>${works[i].t}</span><span class="tags">${works[i].g}</span></span></span></button>`;
-// each page has at most one works list; fill whichever is here
-const fillList=(id,ix)=>{const e=$(id);if(e)e.innerHTML=ix.map(itemHTML).join("")};
-fillList("list",[0,1,2,3]);fillList("list2",[1,2,3]);fillList("list3",[0,2,3]);fillList("list4",[0,1,3]);fillList("list5",[0,1,2]);
+// Works lists: the home list and the archive projects' pages show all five; each new case study leaves itself out
+const LISTS=[["list","works","pv",-1],["list2","moreWorks","pv2",-1],["list3","moreWorksNyt","pv3",-1],["list4","moreWorksWatg","pv4",-1],["list5","moreWorksGen","pv5",-1],
+  ["list6","moreWorks6","pv6",0],["list7","moreWorks7","pv7",1],["list8","moreWorks8","pv8",2],["list9","moreWorks9","pv9",3],["list10","moreWorks10","pv10",4]];
+LISTS.forEach(([id,,,ex])=>{const e=$(id);if(e)e.innerHTML=works.map((w,i)=>i).filter(i=>i!==ex).map(itemHTML).join("")});
 
 /* hover previews, in works order */
-const art=["img/lcs.jpg","img/nyt.jpg","img/watg.jpg","img/generational.jpg"];
+const art=["img/pv-ubc.jpg","img/pv-safe.jpg","img/pv-safe.jpg","img/pv-safe-nokia.jpg","img/pv-archive.gif"]; // hover preview per work, in works order (the archive one cycles through the four school projects)
 const setupPreview=(list,sec,pv)=>{
-  pv.innerHTML=art.map((s,i)=>`<img alt="" src="${s}" data-i="${i}">`).join("");
+  pv.innerHTML=art.map((s,i)=>s?`<img alt="" src="${s}" data-i="${i}">`:"").join("");
   const imgs=[...pv.children];
   let tx=0,ty=0,cx=0,cy=0,vx=0,raf=0,active=-1;
   const loop=()=>{
@@ -30,14 +32,14 @@ const setupPreview=(list,sec,pv)=>{
     const b=e.target.closest(".item");if(!b)return;
     const i=+b.dataset.i;
     if(active<0)setPos(e,true);else setPos(e);
+    if(!art[i]){if(active>=0)hide();return}
     if(i!==active){active=i;imgs.forEach(im=>im.classList.toggle("cur",+im.dataset.i===i));pv.classList.add("on")}
   });
   const hide=()=>{active=-1;pv.classList.remove("on")};
   list.addEventListener("pointerleave",hide);
   window.addEventListener("scroll",()=>{if(active>=0)hide()},{passive:true});
 };
-[["list","works","pv"],["list2","moreWorks","pv2"],["list3","moreWorksNyt","pv3"],["list4","moreWorksWatg","pv4"],["list5","moreWorksGen","pv5"]]
-  .forEach(([l,sec,pv])=>{if($(l))setupPreview($(l),$(sec),$(pv))});
+LISTS.forEach(([l,sec,pv])=>{if($(l))setupPreview($(l),$(sec),$(pv))});
 
 /* hamburger menu (narrow screens) */
 const hdr=document.querySelector("header"),burger=$("burger");
@@ -102,7 +104,7 @@ let tt;const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("show"
 /* case-study panel */
 const root=$("cs"),panel=root.querySelector(".panel");let cur=-1,lastFocus=null;
 let openHash="";
-const CASES={0:"lcs",1:"nyt",2:"watg",3:"gen"};
+const CASES={0:"ubc",1:"fmestart",2:"fmeai",3:"designsys",4:"archive"};
 const show=i=>{
   i=(i+works.length)%works.length;
   if(CASES[i]){if(root.classList.contains("open"))close();go(FILES[CASES[i]]);return}
@@ -114,7 +116,7 @@ const show=i=>{
 };
 const open=()=>{if(!root.classList.contains("open")){lastFocus=document.activeElement;openHash=location.hash}root.classList.add("open");panel.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";$("close").focus()};
 const close=()=>{root.classList.remove("open");panel.setAttribute("aria-hidden","true");document.body.style.overflow="";cur=-1;try{history.replaceState(null,"",openHash||location.pathname+location.search)}catch(e){};lastFocus&&lastFocus.focus()};
-["list","list2","list3","list4","list5"].forEach(id=>$(id)&&$(id).addEventListener("click",e=>{const b=e.target.closest(".item");if(b)show(+b.dataset.i)}));
+LISTS.map(x=>x[0]).forEach(id=>$(id)&&$(id).addEventListener("click",e=>{const b=e.target.closest(".item");if(b)show(+b.dataset.i)}));
 $("close").onclick=close;$("scrim").onclick=close;
 $("prev").onclick=()=>show(cur-1);$("next").onclick=()=>show(cur+1);
 document.addEventListener("keydown",e=>{
@@ -151,10 +153,11 @@ if(!reduceMotion.matches&&"IntersectionObserver" in window){
 
 /* pages: each page is its own file. Links to another page fade this one out first;
    every page fades in as it loads. Section links on the home page scroll smoothly. */
-const PAGE=document.body.dataset.page; // home | lcs | nyt | watg | gen | galaxy
+const PAGE=document.body.dataset.page; // home | ubc | fmestart | fmeai | designsys | archive | lcs | nyt | watg | gen | galaxy
 const pageMain=document.querySelector("main");
-const FILES={lcs:"lcs.html",nyt:"nyt.html",watg:"watg.html",gen:"gen.html",galaxy:"galaxy.html"};
-// links from the old single-page version (index.html#lcs, #work-2 …) still land on the right file
+const FILES={ubc:"ubc.html",fmestart:"fme-start.html",fmeai:"fme-ai.html",designsys:"design-systems.html",archive:"academic-archive.html",galaxy:"galaxy.html",
+  lcs:"lcs.html",nyt:"nyt.html",watg:"watg.html",gen:"gen.html"}; // older case studies: kept as pages, not linked from the Works lists
+// links from the single-page version (index.html#ubc, #work-2, #lcs …) still land on the right file
 const oldLink=()=>{if(PAGE!=="home")return;const h=location.hash.slice(1),wm=h.match(/^work-(\d)$/),dest=FILES[h]||(wm&&CASES[+wm[1]-1]&&FILES[CASES[+wm[1]-1]]);if(dest)location.replace(dest)};
 oldLink();addEventListener("hashchange",oldLink);
 let leaving=false;
