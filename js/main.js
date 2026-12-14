@@ -153,10 +153,10 @@ if(!reduceMotion.matches&&"IntersectionObserver" in window){
 
 /* pages: each page is its own file. Links to another page fade this one out first;
    every page fades in as it loads. Section links on the home page scroll smoothly. */
-const PAGE=document.body.dataset.page; // home | ubc | fmestart | fmeai | designsys | archive | lcs | nyt | watg | gen | galaxy
+const PAGE=document.body.dataset.page; // home | ubc | fmestart | fmeai | designsys | archive | galaxy
 const pageMain=document.querySelector("main");
 const FILES={ubc:"ubc.html",fmestart:"fme-start.html",fmeai:"fme-ai.html",designsys:"design-systems.html",archive:"academic-archive.html",galaxy:"galaxy.html",
-  lcs:"lcs.html",nyt:"nyt.html",watg:"watg.html",gen:"gen.html"}; // older case studies: kept as pages, not linked from the Works lists
+  lcs:"academic-archive.html",nyt:"academic-archive.html",watg:"academic-archive.html",gen:"academic-archive.html"}; // the four older case studies now live in the Academic Archive
 // links from the single-page version (index.html#ubc, #work-2, #lcs …) still land on the right file
 const oldLink=()=>{if(PAGE!=="home")return;const h=location.hash.slice(1),wm=h.match(/^work-(\d)$/),dest=FILES[h]||(wm&&CASES[+wm[1]-1]&&FILES[CASES[+wm[1]-1]]);if(dest)location.replace(dest)};
 oldLink();addEventListener("hashchange",oldLink);
